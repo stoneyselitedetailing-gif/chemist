@@ -26,6 +26,12 @@ export const pharmacy = {
   bookingUrl: "https://www.medadvisor.com.au/Network/CockburnSuperClinicPharmacy1",
   facebook: "https://www.facebook.com/csclinicpharmacy/",
   instagram: "https://www.instagram.com/cockburnsuperclinic",
+  twitter: "https://x.com/luvmypharmacist",
+  // Opens the pharmacy's Google listing, where people can read and leave reviews.
+  // For a link straight to the review form, swap in the "Ask for reviews" link
+  // from the pharmacy's Google Business Profile.
+  googleReviews:
+    "https://www.google.com/maps/search/?api=1&query=Cockburn+Super+Clinic+Pharmacy+11+Wentworth+Parade+Success+WA+6164",
   publicHolidaysUrl:
     "https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia",
 } as const;

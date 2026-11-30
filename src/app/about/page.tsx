@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Container, PageHeader } from "@/components/ui";
-import { testimonials } from "@/content/site";
+import { Star } from "lucide-react";
+import { pharmacy, testimonials } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -65,9 +66,21 @@ export default function AboutPage() {
 
       <section id="reviews" aria-labelledby="reviews-h" className="bg-mist py-16 sm:py-20">
         <Container>
-          <h2 id="reviews-h" className="text-3xl font-bold sm:text-4xl">
-            What our customers say
-          </h2>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <h2 id="reviews-h" className="text-3xl font-bold sm:text-4xl">
+              What our customers say
+            </h2>
+            <a
+              href={pharmacy.googleReviews}
+              target="_blank"
+              rel="noopener"
+              className="btn inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-blue px-6 py-3 font-bold text-blue hover:bg-blue hover:text-white"
+            >
+              <Star className="size-4" aria-hidden />
+              Read and leave Google reviews
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
           <div className="mt-10 columns-1 gap-10 md:columns-2 lg:columns-3">
             {testimonials.map((t) => (
               <figure key={t.who} className="mb-10 break-inside-avoid border-l-4 border-lime pl-5">

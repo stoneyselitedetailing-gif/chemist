@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { fullAddress, hoursSummary, nav, pharmacy } from "@/content/site";
+import { SocialLinks } from "./SocialLinks";
 
 export function Footer() {
   return (
@@ -52,14 +53,8 @@ export function Footer() {
               </li>
             ))}
           </ul>
-          <div className="mt-5 flex gap-4">
-            <a href={pharmacy.facebook} className="underline underline-offset-2 hover:text-white">
-              Facebook
-            </a>
-            <a href={pharmacy.instagram} className="underline underline-offset-2 hover:text-white">
-              Instagram
-            </a>
-          </div>
+          <h2 className="mt-8 font-display text-lg text-white">Follow and review us</h2>
+          <SocialLinks className="mt-3" />
         </div>
       </div>
       <div className="border-t border-white/10">

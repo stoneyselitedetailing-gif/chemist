@@ -58,7 +58,7 @@ const jsonLd = {
     },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "17:00" },
   ],
-  sameAs: [pharmacy.facebook, pharmacy.instagram],
+  sameAs: [pharmacy.facebook, pharmacy.instagram, pharmacy.twitter],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

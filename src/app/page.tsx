@@ -23,7 +23,7 @@ import {
 import { DispensingLabel } from "@/components/DispensingLabel";
 import { FindUs } from "@/components/FindUs";
 import { BookButton, BrandCross, CallButton, Container, SectionHeading, TextLink } from "@/components/ui";
-import { convenience, testimonials } from "@/content/site";
+import { convenience, pharmacy, testimonials } from "@/content/site";
 
 const proof: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Clock, title: "Open until 8pm", text: "Monday to Friday, and Saturday 9am to 5pm" },
@@ -304,7 +304,12 @@ export default function Home() {
             id="reviews"
             title="What locals say"
             intro="From customers in South Lake, Yangebup, Treeby, Bibra Lake and around Cockburn."
-            action={<TextLink href="/about#reviews">Read more reviews</TextLink>}
+            action={
+              <div className="flex flex-wrap gap-x-6 gap-y-3">
+                <TextLink href="/about#reviews">Read more reviews</TextLink>
+                <TextLink href={pharmacy.googleReviews}>See our Google reviews</TextLink>
+              </div>
+            }
           />
           <div className="mt-12 grid gap-6 lg:grid-cols-[1.25fr_1fr]">
             <figure className="relative overflow-hidden rounded-2xl bg-blue p-8 text-white sm:p-12">
