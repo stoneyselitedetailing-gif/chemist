@@ -44,6 +44,22 @@ export default function AboutPage() {
         </div>
       </Container>
 
+      <Container className="pb-16 sm:pb-20">
+        <figure>
+          <Image
+            src="/images/team-three-staff.jpg"
+            alt="Nick and Steph with a member of the pharmacy team at the Health Advice counter"
+            width={1600}
+            height={1200}
+            sizes="(min-width: 1024px) 1000px, 100vw"
+            className="aspect-[16/9] w-full rounded-lg object-cover object-top"
+          />
+          <figcaption className="mt-3 text-ink-soft">
+            Our team at the Health Advice counter. Ask any of us, we’re happy to help.
+          </figcaption>
+        </figure>
+      </Container>
+
       <section id="reviews" aria-labelledby="reviews-h" className="bg-mist py-16 sm:py-20">
         <Container>
           <h2 id="reviews-h" className="text-3xl font-bold sm:text-4xl">

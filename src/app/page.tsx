@@ -60,10 +60,10 @@ export default function Home() {
 
           <div className="flex flex-col-reverse gap-6 lg:relative lg:block lg:pb-40">
             <Image
-              src="/images/nick-and-steph.jpg"
+              src="/images/pharmacists-prescriptions-counter.jpg"
               alt="Pharmacists Steph and Nick Ng behind the dispensary counter"
-              width={1600}
-              height={1208}
+              width={2048}
+              height={1546}
               priority
               sizes="(min-width: 1024px) 600px, 100vw"
               className="w-full rounded-lg object-cover"
