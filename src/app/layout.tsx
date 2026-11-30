@@ -10,6 +10,7 @@ const siteUrl = "https://csclinicpharmacy.com.au";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: { canonical: "./" },
   title: {
     default: `${pharmacy.name} | Success WA`,
     template: `%s | ${pharmacy.name}`,

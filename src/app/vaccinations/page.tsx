@@ -15,7 +15,7 @@ export default function VaccinationsPage() {
         title="Vaccinations"
         intro="Our pharmacists can vaccinate anyone aged 5 and over. Book online, or walk in and we’ll fit you in when we can."
       >
-        <BookButton label="Book online" />
+        <BookButton />
         <CallButton variant="outline" />
       </PageHeader>
 

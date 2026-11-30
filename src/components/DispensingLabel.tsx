@@ -13,7 +13,7 @@ export function DispensingLabel({ className = "" }: { className?: string }) {
 
   return (
     <div
-      className={`overflow-hidden rounded-xl border border-line border-t-4 border-t-blue bg-white text-ink shadow-[0_2px_0_var(--color-line),0_30px_60px_-30px_rgb(13_43_64/0.55)] ${className}`}
+      className={`overflow-hidden rounded-xl border border-line border-t-4 border-t-blue bg-white text-ink shadow-raised ${className}`}
     >
       <div className="px-5 pt-5 pb-4 sm:px-6">
         <p className="flex items-center gap-2.5 font-bold" aria-live="polite">

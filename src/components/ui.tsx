@@ -29,7 +29,7 @@ export function PageHeader({
         <nav aria-label="Breadcrumb">
           <ol className="flex items-center gap-1.5 text-sm text-ink-soft">
             <li>
-              <Link href="/" className="inline-flex min-h-11 items-center underline-offset-4 hover:text-blue hover:underline">
+              <Link href="/" className="inline-flex min-h-11 items-center text-blue underline decoration-sky decoration-2 underline-offset-4 hover:decoration-blue">
                 Home
               </Link>
             </li>
@@ -87,7 +87,7 @@ export function CallButton({
   className?: string;
 }) {
   const styles = {
-    solid: "bg-blue text-white shadow-[0_10px_24px_-12px_rgb(0_87_146/0.8)] hover:bg-blue-deep",
+    solid: "bg-blue text-white hover:bg-blue-deep",
     outline: "border-2 border-blue text-blue hover:bg-blue hover:text-white",
     light: "bg-white text-blue hover:bg-mist",
   }[variant];
@@ -103,7 +103,7 @@ export function BookButton({ label = "Book a vaccination", className = "" }: { l
   return (
     <a
       href={pharmacy.bookingUrl}
-      className={`${btn} bg-amber text-ink shadow-[0_10px_24px_-12px_rgb(217_127_6/0.9)] hover:bg-amber-deep ${className}`}
+      className={`${btn} bg-amber text-ink hover:bg-amber-deep ${className}`}
     >
       <CalendarCheck className="size-4" aria-hidden />
       {label}
@@ -140,5 +140,31 @@ export function CrossList({ items, className = "" }: { items: string[]; classNam
         </li>
       ))}
     </ul>
+  );
+}
+
+/**
+ * Tooltip for an icon-only control. Put it inside a `group relative` element;
+ * it shows on hover (pointer devices) and on keyboard focus. The control keeps
+ * its own aria-label, so the tooltip is hidden from screen readers.
+ */
+export function Tooltip({
+  children,
+  className = "",
+  align = "center",
+}: {
+  children: React.ReactNode;
+  className?: string;
+  align?: "center" | "end";
+}) {
+  return (
+    <span
+      aria-hidden
+      className={`pointer-events-none absolute top-full z-50 mt-2 rounded-md bg-ink px-2.5 py-1.5 text-sm font-bold whitespace-nowrap text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 ${
+        align === "end" ? "right-0" : "left-1/2 -translate-x-1/2"
+      } ${className}`}
+    >
+      {children}
+    </span>
   );
 }

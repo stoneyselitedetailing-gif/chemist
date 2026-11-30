@@ -25,7 +25,7 @@ export function MapBand() {
         className="relative block h-[380px] w-full border-0 sm:h-[440px]"
       />
       <div className="absolute inset-x-4 bottom-4 sm:inset-x-auto sm:bottom-6 sm:left-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] sm:w-[22rem]">
-        <div className="rounded-2xl bg-white p-5 shadow-[0_20px_40px_-20px_rgb(13_43_64/0.6)] ring-1 ring-line">
+        <div className="rounded-2xl bg-white p-5 shadow-raised ring-1 ring-line">
           <h2 id="map-heading" className="text-xl font-bold">
             {pharmacy.name}
           </h2>

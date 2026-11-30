@@ -24,7 +24,7 @@ export const faqGroups: FaqGroup[] = [
       {
         q: "Where are you?",
         a: `Ground Floor, Unit 2, ${pharmacy.street}, ${pharmacy.suburb}, inside the ${pharmacy.building} on the corner of Wentworth Parade and Beeliar Drive. We’re behind the BP service station and McDonald’s.`,
-        link: { href: "/contact", label: "Map and directions" },
+        link: { href: "/contact", label: "Get the map and directions" },
       },
       {
         q: "Where do I park?",
@@ -111,7 +111,7 @@ export const faqGroups: FaqGroup[] = [
       {
         q: "Who can you vaccinate?",
         a: "Our pharmacists can vaccinate anyone aged 5 and over, including flu, COVID-19, whooping cough, MMR and HPV vaccines.",
-        link: { href: "/vaccinations", label: "All about vaccinations" },
+        link: { href: "/vaccinations", label: "Read about vaccinations" },
       },
       {
         q: "How much does a vaccination cost?",
@@ -120,7 +120,7 @@ export const faqGroups: FaqGroup[] = [
       {
         q: "Do I need to book?",
         a: "Booking is best, but we’ll fit in walk-ins when we can. You may need to wait a little.",
-        link: { href: pharmacy.bookingUrl, label: "Book online" },
+        link: { href: pharmacy.bookingUrl, label: "Book a vaccination" },
       },
       {
         q: "What should I bring?",
@@ -151,7 +151,7 @@ export const faqGroups: FaqGroup[] = [
       {
         q: "Do I need a GP referral for a sleep test?",
         a: "No. You can book a home sleep apnoea test directly with us. A sleep specialist reviews it and you get the report in about 5 days.",
-        link: { href: "/sleep-apnoea", label: "Sleep apnoea and CPAP care" },
+        link: { href: "/sleep-apnoea", label: "Explore sleep apnoea and CPAP care" },
       },
       {
         q: "How much does CPAP servicing cost?",
@@ -182,7 +182,7 @@ export const faqGroups: FaqGroup[] = [
       {
         q: "Do you sell mobility aids and home health equipment?",
         a: "Yes, including walking sticks, rollators, wheelchairs, blood pressure monitors, braces, pressure stockings and TENS machines.",
-        link: { href: "/services#equipment", label: "Equipment and home health" },
+        link: { href: "/services#equipment", label: "See equipment and home health" },
       },
     ],
   },

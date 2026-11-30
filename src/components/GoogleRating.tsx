@@ -54,7 +54,7 @@ export function GoogleRatingBadge({ className = "" }: { className?: string }) {
       href={pharmacy.googleReviews}
       target="_blank"
       rel="noopener"
-      className={`btn inline-flex items-center gap-2.5 rounded-full border border-line sm:gap-3 bg-white py-2 pr-5 pl-2.5 shadow-[0_8px_20px_-14px_rgb(13_43_64/0.5)] hover:border-blue ${className}`}
+      className={`btn inline-flex items-center gap-2.5 rounded-full border border-line sm:gap-3 bg-white py-2 pr-5 pl-2.5 shadow-raised hover:border-blue ${className}`}
     >
       <span className="grid size-8 place-items-center rounded-full bg-white ring-1 ring-line">
         <GoogleG className="size-[1.1rem]" />

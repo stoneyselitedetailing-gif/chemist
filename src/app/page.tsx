@@ -1,21 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Accessibility,
   ArrowRight,
-  Baby,
-  Banknote,
+  ChevronRight,
   Car,
+  Check,
   Clock,
-  Droplet,
-  Leaf,
   Moon,
-  Package,
-  PackageSearch,
-  Pill,
   Quote,
-  Smartphone,
-  Stethoscope,
   Syringe,
   Users,
   type LucideIcon,
@@ -33,57 +25,46 @@ const proof: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Car, title: "Underground parking", text: "Inside the Cockburn Health & Community Facility" },
 ];
 
-const moreServices: { href: string; icon: LucideIcon; title: string; text: string }[] = [
+const moreServices: { href: string; title: string; text: string }[] = [
   {
     href: "/services#pharmacist-services",
-    icon: Stethoscope,
     title: "Pharmacist services",
     text: "UTI treatment, medical certificates, emergency contraception and injections, without a GP visit.",
   },
   {
     href: "/services#medication-management",
-    icon: Pill,
     title: "Managing your medicines",
     text: "Webster-paks, scripts on file, SMS reminders when a script is due, and MedsChecks.",
   },
   {
     href: "/services#equipment",
-    icon: Accessibility,
     title: "Equipment hire",
     text: "Crutches, wheelchairs, breast pumps, shower and toilet chairs, plus braces and supports.",
   },
   {
     href: "/services#diabetes",
-    icon: Droplet,
     title: "Diabetes and asthma",
     text: "NDSS supplies, glucose monitors, CGM consumables, spacers and inhaler technique checks.",
   },
   {
     href: "/services#babies",
-    icon: Baby,
     title: "Babies and new parents",
     text: "Baby scales, breast pumps to buy or hire, bottles and soothers.",
   },
   {
     href: "/services#wholistic",
-    icon: Leaf,
     title: "Wholistic health",
     text: "Practitioner vitamins, a gut health clinic, naturopath visits and medicinal cannabis.",
   },
 ];
 
-const counterIcons: LucideIcon[] = [Package, Banknote, PackageSearch, Smartphone];
 
 function FactChips({ items, tone }: { items: string[]; tone: "light" | "dark" }) {
   return (
-    <ul className="mt-6 flex flex-wrap gap-2">
+    <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
       {items.map((f) => (
-        <li
-          key={f}
-          className={`rounded-full px-3.5 py-1.5 text-sm font-bold ${
-            tone === "light" ? "bg-white text-ink ring-1 ring-amber/40" : "bg-white/10 text-white ring-1 ring-white/20"
-          }`}
-        >
+        <li key={f} className={`flex items-center gap-2 font-bold ${tone === "light" ? "text-ink" : "text-white"}`}>
+          <Check className={`size-4 shrink-0 ${tone === "light" ? "text-amber-deep" : "text-sky"}`} aria-hidden />
           {f}
         </li>
       ))}
@@ -100,7 +81,7 @@ export default function Home() {
       <section className="relative overflow-hidden">
         <Container className="relative grid items-center gap-10 pt-10 pb-12 sm:pt-14 lg:grid-cols-[1fr_1.12fr] lg:gap-16 lg:pt-16 lg:pb-20">
           <div>
-            <h1 className="text-[2.75rem] leading-[1.02] font-bold sm:text-6xl lg:text-[4.25rem]">
+            <h1 className="text-[2.75rem] leading-[1.1] font-bold sm:text-6xl lg:text-[4.25rem]">
               Your family pharmacy at the Cockburn Super Clinic
             </h1>
             <p className="mt-6 max-w-xl text-lg text-ink-soft sm:text-xl">
@@ -122,7 +103,7 @@ export default function Home() {
                 height={1546}
                 priority
                 sizes="(min-width: 1024px) 620px, 100vw"
-                className="w-full rounded-2xl object-cover shadow-[0_30px_60px_-35px_rgb(13_43_64/0.6)]"
+                className="w-full rounded-2xl object-cover shadow-raised ring-1 ring-line"
               />
             </div>
             <DispensingLabel className="hero-label lg:absolute lg:bottom-0 lg:-left-8 lg:w-[26rem]" />
@@ -141,7 +122,7 @@ export default function Home() {
                 </span>
                 <div>
                   <p className="font-display text-[1.0625rem] leading-tight font-bold">{title}</p>
-                  <p className="mt-1 text-[0.9375rem] leading-snug text-ink-soft">{text}</p>
+                  <p className="mt-1 text-[0.9375rem] leading-normal text-ink-soft">{text}</p>
                 </div>
               </li>
             ))}
@@ -167,8 +148,8 @@ export default function Home() {
               </p>
               <FactChips tone="light" items={["Ages 5 and over", "$15 admin fee", "Walk-ins when we can"]} />
               <div className="relative mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <BookButton label="Book online" />
-                <TextLink href="/vaccinations">Costs and what to bring</TextLink>
+                <BookButton />
+                <TextLink href="/vaccinations">See costs and what to bring</TextLink>
               </div>
             </article>
 
@@ -186,7 +167,7 @@ export default function Home() {
                 href="/sleep-apnoea"
                 className="btn relative mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-ink hover:bg-sky"
               >
-                Sleep apnoea care
+                Explore sleep apnoea care
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
             </article>
@@ -194,54 +175,67 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Everything else */}
+      {/* Everything else: laid out like the shop's own directory signs */}
       <section aria-labelledby="also" className="bg-mist py-20 sm:py-24">
-        <Container>
-          <SectionHeading
-            id="also"
-            title="Everything else, under one roof"
-            intro="From a script reminder to a wheelchair for the weekend, ask us first."
-            action={<TextLink href="/services">See every service</TextLink>}
-          />
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-            {moreServices.map(({ href, icon: Icon, title, text }) => (
-              <li key={href} className="bg-white">
-                <Link
-                  href={href}
-                  className="group flex h-full flex-col p-7 transition-colors hover:bg-[#fbfdfe] focus-visible:relative"
-                >
-                  <span className="grid size-12 place-items-center rounded-xl bg-mist text-blue transition-colors group-hover:bg-blue group-hover:text-white">
-                    <Icon className="size-6" aria-hidden />
-                  </span>
-                  <h3 className="mt-5 text-xl font-bold">{title}</h3>
-                  <p className="mt-2 text-ink-soft">{text}</p>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-5 font-bold text-blue">
-                    Learn more
-                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <Container className="grid items-start gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+          <figure className="lg:sticky lg:top-28">
+            <Image
+              src="/images/store-floor-wide.jpg"
+              alt="Inside the pharmacy, with the Health Advice and Prescriptions signs above the shelves"
+              width={2048}
+              height={1360}
+              sizes="(min-width: 1024px) 520px, 100vw"
+              className="aspect-[4/3] w-full rounded-2xl object-cover ring-1 ring-line"
+            />
+            <figcaption className="mt-3 text-ink-soft">
+              Health aids, health advice and prescriptions, all on the ground floor.
+            </figcaption>
+          </figure>
+
+          <div>
+            <SectionHeading
+              id="also"
+              title="Everything else, under one roof"
+              intro="From a script reminder to a wheelchair for the weekend, ask us first."
+            />
+            <ul className="mt-8 overflow-hidden rounded-2xl border border-line bg-white">
+              {moreServices.map(({ href, title, text }) => (
+                <li key={href} className="border-b border-line last:border-b-0">
+                  <Link
+                    href={href}
+                    className="group flex items-center gap-6 px-6 py-5 transition-colors hover:bg-[#fbfdfe] focus-visible:relative active:bg-mist"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-display text-xl font-bold text-ink group-hover:text-blue">{title}</span>
+                      <span className="mt-1 block text-ink-soft">{text}</span>
+                    </span>
+                    <ChevronRight
+                      className="size-5 shrink-0 text-blue transition-transform group-hover:translate-x-0.5"
+                      aria-hidden
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6">
+              <TextLink href="/services">See every service</TextLink>
+            </div>
+          </div>
         </Container>
       </section>
 
-      {/* Convenience */}
+      {/* Convenience: a plain list, not another card grid */}
       <section aria-labelledby="counter" className="py-20 sm:py-24">
         <Container>
           <SectionHeading id="counter" title="Also at the counter" />
-          <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {convenience.map((c, i) => {
-              const Icon = counterIcons[i];
-              return (
-                <div key={c.title}>
-                  <Icon className="size-7 text-blue" aria-hidden />
-                  <h3 className="mt-4 text-xl font-bold">{c.title}</h3>
-                  <p className="mt-2 text-ink-soft">{c.text}</p>
-                </div>
-              );
-            })}
-          </div>
+          <dl className="mt-8 grid gap-x-12 sm:grid-cols-2">
+            {convenience.map((c) => (
+              <div key={c.title} className="border-t border-line py-5">
+                <dt className="font-display text-xl font-bold">{c.title}</dt>
+                <dd className="mt-1.5 max-w-prose text-ink-soft">{c.text}</dd>
+              </div>
+            ))}
+          </dl>
         </Container>
       </section>
 
@@ -255,7 +249,7 @@ export default function Home() {
               width={1600}
               height={1101}
               sizes="(min-width: 1024px) 560px, 100vw"
-              className="w-full rounded-2xl object-cover shadow-[0_30px_60px_-35px_rgb(13_43_64/0.6)]"
+              className="w-full rounded-2xl object-cover shadow-raised ring-1 ring-line"
             />
             <Image
               src="/images/entrance.webp"
@@ -263,7 +257,7 @@ export default function Home() {
               width={1400}
               height={1050}
               sizes="260px"
-              className="absolute right-0 bottom-0 hidden w-[46%] rounded-xl border-[6px] border-white object-cover shadow-xl lg:block"
+              className="absolute right-0 bottom-0 hidden w-[46%] rounded-xl border-[6px] border-white object-cover shadow-raised lg:block"
             />
           </div>
           <div>

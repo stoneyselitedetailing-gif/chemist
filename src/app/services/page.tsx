@@ -108,7 +108,7 @@ export default function ServicesPage() {
               <CrossList items={g.items} className="mt-5 max-w-3xl sm:columns-2 sm:gap-10 [&>li]:break-inside-avoid" />
               {g.id === "pharmacist-services" && (
                 <p className="mt-5">
-                  <TextLink href="/vaccinations">Vaccination costs and booking</TextLink>
+                  <TextLink href="/vaccinations">See vaccination costs and booking</TextLink>
                 </p>
               )}
             </section>

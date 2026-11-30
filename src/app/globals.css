@@ -24,6 +24,16 @@
   --color-amber: #f39a1e;
   --color-amber-deep: #d97f06;
 
+  /* Bold maps to 600. Atkinson Hyperlegible only ships 400 and 700, so body
+     bold still renders at 700; Bricolage headings get a true 600. */
+  --font-weight-bold: 600;
+
+  /* Body line height of at least 1.5, including small text. */
+  --text-sm--line-height: 1.5;
+
+  /* One raised-surface shadow: always paired with a 1px border or ring. */
+  --shadow-raised: 0 1px 2px rgb(13 43 64 / 0.05), 0 12px 28px -12px rgb(13 43 64 / 0.07);
+
   --font-sans: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Bricolage Grotesque Variable", "Atkinson Hyperlegible", ui-sans-serif, sans-serif;
 }
@@ -50,6 +60,16 @@ body {
 
 h1,
 h2,
+h3,
+h4,
+th,
+strong,
+b {
+  font-weight: 600;
+}
+
+h1,
+h2,
 h3 {
   font-family: var(--font-display);
   font-variation-settings: "opsz" 48;
@@ -63,8 +83,11 @@ p {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-amber);
-  outline-offset: 3px;
+  /* Two-tone ring: the deep blue outer ring contrasts with light backgrounds,
+     the white inner ring with dark ones, so it passes 3:1 on both. */
+  outline: 3px solid var(--color-blue-deep);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
   border-radius: 4px;
 }
 
@@ -93,10 +116,10 @@ button {
 /* Buttons and links respond to touch and hover. */
 .btn {
   transition:
-    background-color 180ms ease,
-    color 180ms ease,
-    box-shadow 180ms ease,
-    transform 120ms ease;
+    background-color 150ms ease-out,
+    color 150ms ease-out,
+    border-color 150ms ease-out,
+    transform 80ms ease-out;
 }
 .btn:active {
   transform: translateY(1px) scale(0.985);
@@ -110,25 +133,34 @@ button {
 @media (prefers-reduced-motion: no-preference) {
   /* One orchestrated moment: the hero photo settles, then the label is "stuck on". */
   .hero-photo {
-    animation: hero-photo 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: hero-photo 300ms ease-out both;
   }
   .hero-label {
-    animation: hero-label 650ms cubic-bezier(0.2, 0.8, 0.2, 1.1) 380ms both;
+    animation: hero-label 300ms ease-out 150ms both;
   }
   @keyframes hero-photo {
-    from { opacity: 0; transform: scale(1.03); }
+    from { opacity: 0; transform: scale(1.01); }
     to { opacity: 1; transform: none; }
   }
   @keyframes hero-label {
-    from { opacity: 0; transform: translateY(18px) rotate(-1.5deg); }
+    from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: none; }
   }
 
-  .status-dot {
-    animation: pulse 2.4s ease-in-out infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgb(106 171 31 / 0.45); }
-    50% { box-shadow: 0 0 0 6px rgb(106 171 31 / 0); }
+}
+
+/* The open-now dot gets a steady halo rather than an endless pulse. */
+.status-dot {
+  box-shadow: 0 0 0 3px rgb(106 171 31 / 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

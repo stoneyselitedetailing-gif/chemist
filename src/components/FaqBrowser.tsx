@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { ChevronDown, Search, X } from "lucide-react";
 import { faqGroups } from "@/content/faqs";
 import { pharmacy } from "@/content/site";
-import { TextLink } from "./ui";
+import { TextLink, Tooltip } from "./ui";
 
 function matches(text: string, words: string[]) {
   const t = text.toLowerCase();
@@ -45,10 +45,11 @@ export function FaqBrowser() {
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="absolute top-1/2 right-0.5 grid size-11 -translate-y-1/2 place-items-center rounded-full text-ink-soft hover:bg-mist hover:text-ink"
+              aria-label="Clear search"
+              className="group absolute top-1/2 right-0.5 grid size-11 -translate-y-1/2 place-items-center rounded-full text-ink-soft hover:bg-mist hover:text-ink"
             >
               <X className="size-4" aria-hidden />
-              <span className="sr-only">Clear search</span>
+              <Tooltip>Clear search</Tooltip>
             </button>
           )}
         </div>
@@ -86,6 +87,14 @@ export function FaqBrowser() {
               </a>{" "}
               and ask a pharmacist.
             </p>
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              className="btn mt-5 inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-blue px-6 py-3 font-bold text-blue hover:bg-blue hover:text-white"
+            >
+              <X className="size-4" aria-hidden />
+              Clear search
+            </button>
           </div>
         )}
 
