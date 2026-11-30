@@ -15,6 +15,10 @@ export const metadata: Metadata = {
   },
   description:
     "Family-owned pharmacy inside the Cockburn Health & Community Facility in Success, WA. Scripts, vaccinations, sleep apnoea testing and CPAP care. Open 8am to 8pm weekdays.",
+  // Keep previews out of Google until the pharmacy approves the new site.
+  // Set NEXT_PUBLIC_ALLOW_INDEXING=true on the real domain to allow indexing.
+  robots:
+    process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true" ? undefined : { index: false, follow: false },
   openGraph: {
     type: "website",
     locale: "en_AU",

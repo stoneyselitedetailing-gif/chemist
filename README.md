@@ -42,3 +42,5 @@ npm run build      # writes the static site to out/
 ## Deploying
 
 On Vercel, import the repo and keep the default Next.js settings. For other hosts, run `npm run build` and upload the contents of `out/`.
+
+Search engines are told not to index the site, so previews don't compete with the pharmacy's current site. When it replaces the real site, set the environment variable `NEXT_PUBLIC_ALLOW_INDEXING=true` and rebuild.
