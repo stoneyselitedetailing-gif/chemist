@@ -19,7 +19,7 @@ export function FindUs({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
           <address className="mt-5 text-lg font-bold not-italic">{fullAddress}</address>
           <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
             <TextLink href={pharmacy.mapsUrl}>Get directions</TextLink>
-            <a href={pharmacy.phoneHref} className="font-bold text-blue underline decoration-sky decoration-2 underline-offset-4">
+            <a href={pharmacy.phoneHref} className="inline-flex min-h-11 items-center font-bold text-blue underline decoration-sky decoration-2 underline-offset-4">
               <span className="tel">{pharmacy.phone}</span>
             </a>
           </div>
@@ -33,7 +33,7 @@ export function FindUs({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
               </div>
             ))}
           </dl>
-          <p className="mt-3 text-sm text-ink-soft">
+          <p className="mt-3 text-ink-soft">
             Closed on all{" "}
             <a href={pharmacy.publicHolidaysUrl} className="underline underline-offset-2">
               WA public holidays

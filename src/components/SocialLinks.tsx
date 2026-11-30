@@ -56,14 +56,14 @@ export const socialLinks = [
 /** Social profiles and Google reviews, used in the footer. */
 export function SocialLinks({ className = "" }: { className?: string }) {
   return (
-    <ul className={`flex flex-col gap-3 ${className}`}>
+    <ul className={`flex flex-col ${className}`}>
       {socialLinks.map(({ label, href, Icon }) => (
         <li key={label}>
           <a
             href={href}
             target="_blank"
             rel="noopener"
-            className="inline-flex min-h-6 items-center gap-2 underline-offset-4 transition-colors hover:text-white hover:underline"
+            className="inline-flex min-h-11 items-center gap-2 underline-offset-4 transition-colors hover:text-white hover:underline"
           >
             <Icon className="size-[1.1rem] shrink-0 text-sky" />
             {label}

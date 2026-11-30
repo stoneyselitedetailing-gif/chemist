@@ -45,7 +45,7 @@ export function FaqBrowser() {
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="absolute top-1/2 right-2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-ink-soft hover:bg-mist hover:text-ink"
+              className="absolute top-1/2 right-0.5 grid size-11 -translate-y-1/2 place-items-center rounded-full text-ink-soft hover:bg-mist hover:text-ink"
             >
               <X className="size-4" aria-hidden />
               <span className="sr-only">Clear search</span>
@@ -64,7 +64,7 @@ export function FaqBrowser() {
                 <li key={g.id}>
                   <a
                     href={`#${g.id}`}
-                    className="block rounded-full border border-line px-3 py-1.5 text-sm transition-colors hover:border-blue hover:text-blue lg:rounded-md lg:border-0 lg:px-2 lg:text-base"
+                    className="flex min-h-11 items-center rounded-full border border-line px-4 text-sm transition-colors hover:border-blue hover:text-blue lg:min-h-10 lg:rounded-md lg:border-0 lg:px-2 lg:text-base"
                   >
                     {g.title}
                   </a>

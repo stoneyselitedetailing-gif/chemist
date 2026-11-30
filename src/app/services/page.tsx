@@ -70,7 +70,7 @@ export default function ServicesPage() {
               <li key={g.id}>
                 <a
                   href={`#${g.id}`}
-                  className="block rounded-full border border-line px-3 py-1.5 text-sm hover:border-blue hover:text-blue lg:rounded-md lg:border-0 lg:px-2 lg:text-base"
+                  className="flex min-h-11 items-center rounded-full border border-line px-4 text-sm transition-colors hover:border-blue hover:text-blue lg:min-h-10 lg:rounded-md lg:border-0 lg:px-2 lg:text-base"
                 >
                   {g.title}
                 </a>
@@ -79,7 +79,7 @@ export default function ServicesPage() {
             <li>
               <Link
                 href="/sleep-apnoea"
-                className="block rounded-full border border-line px-3 py-1.5 text-sm hover:border-blue hover:text-blue lg:rounded-md lg:border-0 lg:px-2 lg:text-base"
+                className="flex min-h-11 items-center rounded-full border border-line px-4 text-sm transition-colors hover:border-blue hover:text-blue lg:min-h-10 lg:rounded-md lg:border-0 lg:px-2 lg:text-base"
               >
                 Sleep apnoea and CPAP
               </Link>
@@ -87,7 +87,7 @@ export default function ServicesPage() {
             <li>
               <Link
                 href="/vaccinations"
-                className="block rounded-full border border-line px-3 py-1.5 text-sm hover:border-blue hover:text-blue lg:rounded-md lg:border-0 lg:px-2 lg:text-base"
+                className="flex min-h-11 items-center rounded-full border border-line px-4 text-sm transition-colors hover:border-blue hover:text-blue lg:min-h-10 lg:rounded-md lg:border-0 lg:px-2 lg:text-base"
               >
                 Vaccinations
               </Link>

@@ -6,7 +6,7 @@ import { SocialLinks } from "./SocialLinks";
 export function Footer() {
   return (
     <footer className="bg-ink text-white/85">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <span className="inline-block rounded-xl bg-white px-4 py-3">
             <Image src="/images/logo.jpg" alt={pharmacy.name} width={581} height={232} className="h-12 w-auto" />
@@ -14,17 +14,17 @@ export function Footer() {
           <p className="mt-3 max-w-sm">
             Family owned and run by pharmacists {pharmacy.owners}, inside the {pharmacy.building}.
           </p>
-          <address className="mt-5 not-italic leading-relaxed">
+          <address className="mt-4 not-italic leading-relaxed">
             {fullAddress}
             <br />
             Phone{" "}
-            <a href={pharmacy.phoneHref} className="font-bold text-white underline underline-offset-2">
+            <a href={pharmacy.phoneHref} className="inline-flex min-h-11 items-center font-bold text-white underline underline-offset-2">
               <span className="tel">{pharmacy.phone}</span>
             </a>
             <br />
             Fax <span className="tel">{pharmacy.fax}</span>
             <br />
-            <a href={`mailto:${pharmacy.email}`} className="text-white underline underline-offset-2">
+            <a href={`mailto:${pharmacy.email}`} className="inline-flex min-h-11 items-center text-white underline underline-offset-2">
               {pharmacy.email}
             </a>
           </address>
@@ -44,10 +44,10 @@ export function Footer() {
 
         <div>
           <h2 className="font-display text-lg text-white">On this site</h2>
-          <ul className="mt-3 space-y-1.5">
+          <ul className="mt-2">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="hover:text-white hover:underline">
+                <Link href={item.href} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-white hover:underline">
                   {item.label}
                 </Link>
               </li>

@@ -339,9 +339,9 @@ export default function Home() {
 
       <section aria-labelledby="ask" className="px-4 pb-20 sm:px-6 sm:pb-24">
         <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-ink px-7 py-12 text-white sm:px-14 sm:py-16">
-          <BrandCross className="top-1/2 right-14 hidden size-52 -translate-y-1/2 bg-blue md:block" />
-          <BrandCross className="top-1/2 right-[7.75rem] hidden size-[4.5rem] -translate-y-1/2 bg-sky md:block" />
-          <div className="relative max-w-2xl">
+          <BrandCross className="top-1/2 right-14 hidden size-52 -translate-y-1/2 bg-blue lg:block" />
+          <BrandCross className="top-1/2 right-[7.75rem] hidden size-[4.5rem] -translate-y-1/2 bg-sky lg:block" />
+          <div className="relative max-w-2xl lg:pr-60">
             <h2 id="ask" className="text-[2rem] font-bold sm:text-5xl">
               Questions about a medicine? Ask a pharmacist.
             </h2>

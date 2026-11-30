@@ -24,13 +24,13 @@ export default function ContactPage() {
           <ul className="mt-5 space-y-4 text-lg">
             <li className="flex items-center gap-3">
               <Phone className="size-5 text-blue" aria-hidden />
-              <a href={pharmacy.phoneHref} className="font-bold text-blue underline underline-offset-4">
+              <a href={pharmacy.phoneHref} className="inline-flex min-h-11 items-center font-bold text-blue underline underline-offset-4">
                 <span className="tel">{pharmacy.phone}</span>
               </a>
             </li>
             <li className="flex items-center gap-3">
               <Mail className="size-5 text-blue" aria-hidden />
-              <a href={`mailto:${pharmacy.email}`} className="font-bold text-blue underline underline-offset-4">
+              <a href={`mailto:${pharmacy.email}`} className="inline-flex min-h-11 items-center font-bold text-blue underline underline-offset-4">
                 {pharmacy.email}
               </a>
             </li>

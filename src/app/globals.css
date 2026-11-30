@@ -32,6 +32,13 @@ html {
   scroll-padding-top: 6rem;
 }
 
+/* Keep focused and jumped-to content clear of the fixed Call / Directions / Book bar. */
+@media (max-width: 639px) {
+  html {
+    scroll-padding-bottom: 6rem;
+  }
+}
+
 body {
   background: #ffffff;
   color: var(--color-ink);

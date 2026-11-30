@@ -56,12 +56,12 @@ export function DispensingLabel({ className = "" }: { className?: string }) {
 
       <div className="perforation mx-3" aria-hidden />
 
-      <div className="px-5 pt-3 pb-4 text-[0.8125rem] leading-relaxed text-ink-soft sm:px-6">
+      <div className="px-5 pt-3 pb-4 text-[0.9375rem] leading-relaxed text-ink-soft sm:px-6">
         <p className="font-bold text-ink">{pharmacy.name}</p>
         <p>{fullAddress}</p>
         <p>
           Ph{" "}
-          <a href={pharmacy.phoneHref} className="font-bold text-blue underline-offset-2 hover:underline">
+          <a href={pharmacy.phoneHref} className="inline-flex min-h-11 items-center font-bold text-blue underline-offset-2 hover:underline">
             <span className="tel">{pharmacy.phone}</span>
           </a>
           <span className="mx-2" aria-hidden>

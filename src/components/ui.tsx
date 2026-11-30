@@ -23,13 +23,13 @@ export function PageHeader({
 }) {
   return (
     <div className="relative overflow-hidden border-b border-line bg-mist">
-      <BrandCross className="top-1/2 right-16 hidden size-56 -translate-y-1/2 bg-sky/45 md:block lg:right-28" />
-      <BrandCross className="top-1/2 right-[8.625rem] hidden size-[4.75rem] -translate-y-1/2 bg-white md:block lg:right-[11.625rem]" />
-      <Container className="relative py-12 sm:py-20">
+      <BrandCross className="top-1/2 right-16 hidden size-56 -translate-y-1/2 bg-sky/45 lg:block lg:right-28" />
+      <BrandCross className="top-1/2 right-[8.625rem] hidden size-[4.75rem] -translate-y-1/2 bg-white lg:block lg:right-[11.625rem]" />
+      <Container className="relative py-12 sm:py-20 lg:pr-80">
         <nav aria-label="Breadcrumb">
           <ol className="flex items-center gap-1.5 text-sm text-ink-soft">
             <li>
-              <Link href="/" className="underline-offset-4 hover:text-blue hover:underline">
+              <Link href="/" className="inline-flex min-h-11 items-center underline-offset-4 hover:text-blue hover:underline">
                 Home
               </Link>
             </li>
@@ -114,7 +114,7 @@ export function BookButton({ label = "Book a vaccination", className = "" }: { l
 export function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
   const external = href.startsWith("http");
   const cls =
-    "group inline-flex items-center gap-1.5 font-bold text-blue underline decoration-sky decoration-2 underline-offset-4 transition-colors hover:decoration-blue";
+    "group inline-flex min-h-11 items-center gap-1.5 font-bold text-blue underline decoration-sky decoration-2 underline-offset-4 transition-colors hover:decoration-blue";
   return external ? (
     <a href={href} className={cls} target="_blank" rel="noopener">
       {children}
