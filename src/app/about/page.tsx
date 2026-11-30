@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Container, PageHeader } from "@/components/ui";
-import { Star } from "lucide-react";
-import { googleRating, pharmacy, testimonials } from "@/content/site";
+import { GoogleG, GoogleRatingBadge, GoogleSource } from "@/components/GoogleRating";
+import { pharmacy, testimonials } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -71,14 +71,7 @@ export default function AboutPage() {
               <h2 id="reviews-h" className="text-3xl font-bold sm:text-4xl">
                 What our customers say
               </h2>
-              <p className="mt-3 flex items-center gap-2 text-lg text-ink-soft">
-                <span className="flex gap-0.5 text-blue" aria-hidden>
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="size-4 fill-current" />
-                  ))}
-                </span>
-                {googleRating.score} out of 5 from {googleRating.count} Google reviews
-              </p>
+              <GoogleRatingBadge className="mt-4" />
             </div>
             <a
               href={pharmacy.googleReviews}
@@ -86,7 +79,7 @@ export default function AboutPage() {
               rel="noopener"
               className="btn inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-blue px-6 py-3 font-bold text-blue hover:bg-blue hover:text-white"
             >
-              <Star className="size-4" aria-hidden />
+              <GoogleG className="size-5" />
               Read and leave Google reviews
               <span className="sr-only">(opens in a new tab)</span>
             </a>
@@ -95,7 +88,10 @@ export default function AboutPage() {
             {testimonials.map((t) => (
               <figure key={t.who} className="mb-10 break-inside-avoid border-l-4 border-lime pl-5">
                 <blockquote className="text-lg leading-relaxed">“{t.quote}”</blockquote>
-                <figcaption className="mt-3 text-ink-soft">{t.who} · Google review</figcaption>
+                <figcaption className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="text-ink-soft">{t.who}</span>
+                  <GoogleSource />
+                </figcaption>
               </figure>
             ))}
           </div>

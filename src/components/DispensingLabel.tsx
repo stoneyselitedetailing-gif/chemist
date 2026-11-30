@@ -62,7 +62,7 @@ export function DispensingLabel({ className = "" }: { className?: string }) {
         <p>
           Ph{" "}
           <a href={pharmacy.phoneHref} className="font-bold text-blue underline-offset-2 hover:underline">
-            {pharmacy.phone}
+            <span className="tel">{pharmacy.phone}</span>
           </a>
           <span className="mx-2" aria-hidden>
             |

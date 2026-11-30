@@ -15,7 +15,6 @@ import {
   Pill,
   Quote,
   Smartphone,
-  Star,
   Stethoscope,
   Syringe,
   Users,
@@ -23,8 +22,9 @@ import {
 } from "lucide-react";
 import { DispensingLabel } from "@/components/DispensingLabel";
 import { FindUs } from "@/components/FindUs";
+import { GoogleRatingBadge, GoogleSource, RatingStars } from "@/components/GoogleRating";
 import { BookButton, BrandCross, CallButton, Container, SectionHeading, TextLink } from "@/components/ui";
-import { convenience, googleRating, pharmacy, testimonials } from "@/content/site";
+import { convenience, testimonials } from "@/content/site";
 
 const proof: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Clock, title: "Open until 8pm", text: "Monday to Friday, and Saturday 9am to 5pm" },
@@ -88,16 +88,6 @@ function FactChips({ items, tone }: { items: string[]; tone: "light" | "dark" })
         </li>
       ))}
     </ul>
-  );
-}
-
-function Stars({ className = "" }: { className?: string }) {
-  return (
-    <div className={`flex gap-0.5 ${className}`} role="img" aria-label="5 out of 5 stars">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} className="size-4 fill-current" aria-hidden />
-      ))}
-    </div>
   );
 }
 
@@ -314,31 +304,32 @@ export default function Home() {
           <SectionHeading
             id="reviews"
             title="What locals say"
-            intro={`Rated ${googleRating.score} out of 5 from ${googleRating.count} Google reviews.`}
-            action={
-              <div className="flex flex-wrap gap-x-6 gap-y-3">
-                <TextLink href="/about#reviews">Read more reviews</TextLink>
-                <TextLink href={pharmacy.googleReviews}>See our Google reviews</TextLink>
-              </div>
-            }
+            action={<TextLink href="/about#reviews">Read more reviews</TextLink>}
           />
+          <GoogleRatingBadge className="mt-6" />
           <div className="mt-12 grid gap-6 lg:grid-cols-[1.25fr_1fr]">
             <figure className="relative overflow-hidden rounded-2xl bg-blue p-8 text-white sm:p-12">
               <div className="flex items-center justify-between gap-4">
                 <Quote className="size-10 text-sky" aria-hidden />
-                <Stars className="text-sky" />
+                <RatingStars />
               </div>
               <blockquote className="relative mt-5 font-display text-2xl leading-snug font-semibold sm:text-[1.75rem]">
                 {featured.quote}
               </blockquote>
-              <figcaption className="mt-6 text-white/75">{featured.who} · Google review</figcaption>
+              <figcaption className="mt-6 flex flex-wrap items-center justify-between gap-3">
+                <span className="text-white/80">{featured.who}</span>
+                <GoogleSource tone="dark" />
+              </figcaption>
             </figure>
             <div className="grid gap-6">
               {otherReviews.slice(0, 2).map((t) => (
                 <figure key={t.who} className="rounded-2xl border border-line p-7">
-                  <Stars className="text-blue" />
+                  <RatingStars />
                   <blockquote className="mt-3 text-lg leading-relaxed">“{t.quote}”</blockquote>
-                  <figcaption className="mt-4 font-bold text-ink-soft">{t.who} · Google review</figcaption>
+                  <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                    <span className="font-bold text-ink-soft">{t.who}</span>
+                    <GoogleSource />
+                  </figcaption>
                 </figure>
               ))}
             </div>

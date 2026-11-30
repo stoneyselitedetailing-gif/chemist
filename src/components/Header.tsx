@@ -107,7 +107,7 @@ export function Header() {
             className="btn ml-auto hidden items-center gap-2 rounded-full bg-blue px-5 py-3 font-bold text-white shadow-[0_6px_16px_-8px_rgb(0_87_146/0.7)] hover:bg-blue-deep sm:inline-flex lg:ml-2"
           >
             <Phone className="size-4" aria-hidden />
-            {pharmacy.phone}
+            <span className="tel">{pharmacy.phone}</span>
           </a>
 
           <button

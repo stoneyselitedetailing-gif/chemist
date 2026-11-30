@@ -50,7 +50,7 @@ export default function HealthChecksPage() {
           </ul>
           <p className="mt-6 text-sm text-ink-soft">
             These tools give general information only. If you’re worried about your health, talk to your
-            pharmacist or doctor. In an emergency, call 000.
+            pharmacist or doctor. In an emergency, call <span className="tel">000</span>.
           </p>
         </div>
       </Container>

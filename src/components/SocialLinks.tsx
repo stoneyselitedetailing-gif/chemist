@@ -1,4 +1,4 @@
-import { Star } from "lucide-react";
+import { GoogleG } from "./GoogleRating";
 import { pharmacy } from "@/content/site";
 
 const stroke = {
@@ -38,11 +38,19 @@ function XIcon({ className }: { className: string }) {
   );
 }
 
+function GoogleIcon({ className }: { className: string }) {
+  return (
+    <span className={`grid place-items-center rounded-full bg-white ${className}`}>
+      <GoogleG className="size-3" />
+    </span>
+  );
+}
+
 export const socialLinks = [
   { label: "Facebook", href: pharmacy.facebook, Icon: FacebookIcon },
   { label: "Instagram", href: pharmacy.instagram, Icon: InstagramIcon },
   { label: "X (Twitter)", href: pharmacy.twitter, Icon: XIcon },
-  { label: "Google reviews", href: pharmacy.googleReviews, Icon: Star },
+  { label: "Google reviews", href: pharmacy.googleReviews, Icon: GoogleIcon },
 ];
 
 /** Social profiles and Google reviews, used in the footer. */

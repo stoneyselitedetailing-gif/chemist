@@ -20,7 +20,7 @@ export function FindUs({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
           <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
             <TextLink href={pharmacy.mapsUrl}>Get directions</TextLink>
             <a href={pharmacy.phoneHref} className="font-bold text-blue underline decoration-sky decoration-2 underline-offset-4">
-              {pharmacy.phone}
+              <span className="tel">{pharmacy.phone}</span>
             </a>
           </div>
 

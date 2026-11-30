@@ -19,10 +19,10 @@ export function Footer() {
             <br />
             Phone{" "}
             <a href={pharmacy.phoneHref} className="font-bold text-white underline underline-offset-2">
-              {pharmacy.phone}
+              <span className="tel">{pharmacy.phone}</span>
             </a>
             <br />
-            Fax {pharmacy.fax}
+            Fax <span className="tel">{pharmacy.fax}</span>
             <br />
             <a href={`mailto:${pharmacy.email}`} className="text-white underline underline-offset-2">
               {pharmacy.email}
@@ -59,8 +59,8 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <p className="mx-auto max-w-6xl px-4 py-5 text-sm text-white/60 sm:px-6">
-          © {new Date().getFullYear()} {pharmacy.name}. The information on this site is general and
-          doesn’t replace advice from your pharmacist or doctor. In an emergency, call 000.
+          © <span className="tel">{new Date().getFullYear()}</span> {pharmacy.name}. The information on this site is general and
+          doesn’t replace advice from your pharmacist or doctor. In an emergency, call <span className="tel">000</span>.
         </p>
       </div>
     </footer>

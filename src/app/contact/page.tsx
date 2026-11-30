@@ -25,7 +25,7 @@ export default function ContactPage() {
             <li className="flex items-center gap-3">
               <Phone className="size-5 text-blue" aria-hidden />
               <a href={pharmacy.phoneHref} className="font-bold text-blue underline underline-offset-4">
-                {pharmacy.phone}
+                <span className="tel">{pharmacy.phone}</span>
               </a>
             </li>
             <li className="flex items-center gap-3">
@@ -34,7 +34,7 @@ export default function ContactPage() {
                 {pharmacy.email}
               </a>
             </li>
-            <li className="pl-8 text-ink-soft">Fax {pharmacy.fax}</li>
+            <li className="pl-8 text-ink-soft">Fax <span className="tel">{pharmacy.fax}</span></li>
           </ul>
         </section>
 

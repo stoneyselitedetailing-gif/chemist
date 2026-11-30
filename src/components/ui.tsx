@@ -94,7 +94,7 @@ export function CallButton({
   return (
     <a href={pharmacy.phoneHref} className={`${btn} ${styles} ${className}`}>
       <Phone className="size-4" aria-hidden />
-      Call {pharmacy.phone}
+      Call <span className="tel">{pharmacy.phone}</span>
     </a>
   );
 }

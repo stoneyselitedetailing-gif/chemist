@@ -88,7 +88,7 @@ export default function VaccinationsPage() {
           <p>
             Questions? Call{" "}
             <a href={pharmacy.phoneHref} className="font-bold text-blue underline underline-offset-2">
-              {pharmacy.phone}
+              <span className="tel">{pharmacy.phone}</span>
             </a>{" "}
             or email{" "}
             <a href={`mailto:${pharmacy.email}`} className="font-bold text-blue underline underline-offset-2">
