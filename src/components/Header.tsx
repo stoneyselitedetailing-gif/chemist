@@ -83,18 +83,18 @@ export function Header() {
           </Link>
 
           <nav aria-label="Main" className="ml-auto hidden lg:block">
-            <ul className="flex items-center gap-1">
+            <ul className="flex items-center gap-0.5 xl:gap-1">
               {nav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className="group relative block rounded-md px-3 py-2 font-bold text-ink transition-colors hover:text-blue aria-[current=page]:text-blue"
+                    className="group relative block rounded-md px-2 py-2 text-[0.95rem] font-bold whitespace-nowrap text-ink transition-colors hover:text-blue aria-[current=page]:text-blue xl:px-3 xl:text-base"
                   >
                     {item.label}
                     <span
                       aria-hidden
-                      className="absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-blue transition-transform duration-200 group-hover:scale-x-100 group-aria-[current=page]:scale-x-100"
+                      className="absolute inset-x-2 -bottom-0.5 h-0.5 origin-left scale-x-0 xl:inset-x-3 rounded-full bg-blue transition-transform duration-200 group-hover:scale-x-100 group-aria-[current=page]:scale-x-100"
                     />
                   </Link>
                 </li>
@@ -104,10 +104,11 @@ export function Header() {
 
           <a
             href={pharmacy.phoneHref}
-            className="btn ml-auto hidden items-center gap-2 rounded-full bg-blue px-5 py-3 font-bold text-white shadow-[0_6px_16px_-8px_rgb(0_87_146/0.7)] hover:bg-blue-deep sm:inline-flex lg:ml-2"
+            aria-label={`Call ${pharmacy.phone}`}
+            className="btn ml-auto hidden min-h-12 items-center gap-2 rounded-full bg-blue px-5 py-3 font-bold whitespace-nowrap text-white shadow-[0_6px_16px_-8px_rgb(0_87_146/0.7)] hover:bg-blue-deep sm:inline-flex lg:ml-2 lg:px-3.5 xl:px-5"
           >
             <Phone className="size-4" aria-hidden />
-            <span className="tel">{pharmacy.phone}</span>
+            <span className="tel lg:hidden xl:inline">{pharmacy.phone}</span>
           </a>
 
           <button

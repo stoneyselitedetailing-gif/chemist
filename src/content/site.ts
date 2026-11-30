@@ -61,6 +61,7 @@ export const nav = [
   { href: "/vaccinations", label: "Vaccinations" },
   { href: "/sleep-apnoea", label: "Sleep apnoea" },
   { href: "/health-checks", label: "Health checks" },
+  { href: "/faqs", label: "FAQs" },
   { href: "/about", label: "About us" },
   { href: "/contact", label: "Find us" },
 ];
@@ -76,7 +77,7 @@ export const serviceGroups: ServiceGroup[] = [
   {
     id: "pharmacist-services",
     title: "Pharmacist services",
-    intro: "See a pharmacist without an appointment. Some services have a fee, marked below.",
+    intro: "Services our pharmacists provide in store. Some have a fee, marked below.",
     items: [
       "Uncomplicated UTI treatment (fee applies)",
       "Medical certificates (fee applies)",
