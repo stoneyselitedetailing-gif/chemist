@@ -169,10 +169,9 @@ export const serviceGroups: ServiceGroup[] = [
       "Practitioner-only vitamins and referrals to practitioners who take a whole-person approach.",
     items: [
       "Practitioner vitamins: BioCeuticals, Designs for Health and Herbs of Gold",
-      "Gut health clinic for gut repair and detox",
+      "Gut health clinic",
       "Naturopath appointments with The Wellness Avenue",
-      "Medicinal cannabis: we can source most products available in Australia, with GP consults through Holistica Health",
-      "Quit smoking support, including prescribed nicotine vaping products for smoking cessation (a valid prescription is required in WA)",
+      "Support to quit smoking: talk to a pharmacist",
     ],
   },
 ];

@@ -216,19 +216,15 @@ export const serviceDetails: ServiceDetail[] = [
       },
       {
         title: "Gut health clinic",
-        text: "Support for gut repair and detox.",
+        text: "Support and advice for your gut health. Ask us about the clinic.",
       },
       {
         title: "Naturopath",
         text: "Appointments with a naturopath from The Wellness Avenue.",
       },
       {
-        title: "Medicinal cannabis",
-        text: "We can source most medicinal cannabis products available in Australia. Holistica Health has GPs who take a whole-person approach to chronic pain, anxiety and sleep.",
-      },
-      {
         title: "Quitting smoking",
-        text: "Quitting smoking and vaping completely is safest for your health. In WA, nicotine vaping products for quitting need a valid prescription. We stock prescribed products and can help you find a GP through Holistica Health.",
+        text: "Want to quit smoking? Talk to one of our pharmacists about the options that could suit you.",
       },
     ],
   },

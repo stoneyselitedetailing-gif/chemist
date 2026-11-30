@@ -54,7 +54,7 @@ const moreServices: { href: string; title: string; text: string }[] = [
   {
     href: "/services/wholistic",
     title: "Wholistic health",
-    text: "Practitioner vitamins, a gut health clinic, naturopath visits and medicinal cannabis.",
+    text: "Practitioner vitamins, a gut health clinic and naturopath visits.",
   },
 ];
 
