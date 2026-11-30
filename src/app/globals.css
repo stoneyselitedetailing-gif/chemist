@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "@fontsource/atkinson-hyperlegible/400.css";
+@import "@fontsource/atkinson-hyperlegible/700.css";
+@import "@fontsource/atkinson-hyperlegible/400-italic.css";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+
+/*
+  Palette taken from the pharmacy's logo.
+  ink   – body text and dark bands
+  blue  – the "PHARMACY" blue in the logo, links and primary buttons
+  sky   – the light blue of the logo's cross, used as tint
+  lime  – "COCKBURN" green, used only for the open-now signal
+  amber – "SUPER CLINIC" orange, used only for booking a vaccination
+*/
+@theme {
+  --color-ink: #0d2b40;
+  --color-ink-soft: #3d5568;
+  --color-blue: #005792;
+  --color-blue-deep: #00436f;
+  --color-sky: #98d6ef;
+  --color-mist: #eef7fb;
+  --color-line: #cfe2ec;
+  --color-lime: #6aab1f;
+  --color-amber: #f39a1e;
+  --color-amber-deep: #d97f06;
+
+  --font-sans: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Atkinson Hyperlegible", ui-sans-serif, sans-serif;
+}
+
+html {
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 48;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-amber);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Dotted tear line on the dispensing label, the one decorative device on the site. */
+.perforation {
+  background-image: radial-gradient(circle, var(--color-line) 1.5px, transparent 2px);
+  background-size: 10px 4px;
+  background-repeat: repeat-x;
+  height: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .status-dot {
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(106 171 31 / 0.45); }
+    50% { box-shadow: 0 0 0 6px rgb(106 171 31 / 0); }
+  }
+}

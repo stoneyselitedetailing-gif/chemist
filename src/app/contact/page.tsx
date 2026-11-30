@@ -1,0 +1,52 @@
+import type { Metadata } from "next";
+import { FindUs } from "@/components/FindUs";
+import { Container } from "@/components/ui";
+import { MailIcon, PhoneIcon } from "@/components/icons";
+import { pharmacy } from "@/content/site";
+
+export const metadata: Metadata = {
+  title: "Find us",
+  description:
+    "Cockburn Super Clinic Pharmacy, Ground Floor, Unit 2, 11 Wentworth Parade, Success WA 6164. Phone 08 9414 3851. Open 8am to 8pm weekdays, 9am to 5pm Saturday.",
+};
+
+export default function ContactPage() {
+  return (
+    <>
+      <FindUs headingLevel={1} />
+
+      <Container className="grid gap-10 py-14 sm:py-16 md:grid-cols-2">
+        <section aria-labelledby="contact">
+          <h2 id="contact" className="text-3xl font-bold">
+            Get in touch
+          </h2>
+          <ul className="mt-5 space-y-4 text-lg">
+            <li className="flex items-center gap-3">
+              <PhoneIcon className="size-5 text-blue" />
+              <a href={pharmacy.phoneHref} className="font-bold text-blue underline underline-offset-4">
+                {pharmacy.phone}
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <MailIcon className="size-5 text-blue" />
+              <a href={`mailto:${pharmacy.email}`} className="font-bold text-blue underline underline-offset-4">
+                {pharmacy.email}
+              </a>
+            </li>
+            <li className="pl-8 text-ink-soft">Fax {pharmacy.fax}</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="feedback">
+          <h2 id="feedback" className="text-3xl font-bold">
+            Feedback
+          </h2>
+          <p className="mt-5 text-lg">
+            Your feedback helps us see what we could do better. Call us or send an email, and Nick or Steph will
+            get back to you.
+          </p>
+        </section>
+      </Container>
+    </>
+  );
+}

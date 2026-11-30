@@ -1,0 +1,64 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { Container, PageHeader } from "@/components/ui";
+import { testimonials } from "@/content/site";
+
+export const metadata: Metadata = {
+  title: "About us",
+  description:
+    "Cockburn Super Clinic Pharmacy is owned and run by brothers Nick and Steph Ng, second-generation pharmacists with 35 years of experience between them.",
+};
+
+export default function AboutPage() {
+  return (
+    <>
+      <PageHeader title="About us" intro="A family-owned pharmacy, run by the two pharmacists who own it." />
+
+      <Container className="grid items-start gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <Image
+          src="/images/nick-and-steph.jpg"
+          alt="Steph and Nick Ng at the dispensary counter"
+          width={1600}
+          height={1208}
+          sizes="(min-width: 1024px) 600px, 100vw"
+          className="w-full rounded-lg"
+        />
+        <div className="space-y-4 text-lg">
+          <h2 className="text-3xl font-bold">Nick and Steph Ng</h2>
+          <p>
+            Brothers Stephane and Nicolas Ng are co-owners of the pharmacy, with 35 years of pharmacy experience
+            between them.
+          </p>
+          <p>
+            Nick has looked after the local community since 2003. Before opening here, he owned Gateways Amcal
+            Max at Cockburn Gateway Shopping City.
+          </p>
+          <p>
+            They’re second-generation pharmacists. Their mother, their mentor and role model, was a community
+            pharmacist at Northlake Pharmacy in Myaree.
+          </p>
+          <p>
+            “We take personal pride in looking after you and your family, and we value the trust you place in
+            us.”
+          </p>
+        </div>
+      </Container>
+
+      <section id="reviews" aria-labelledby="reviews-h" className="bg-mist py-16 sm:py-20">
+        <Container>
+          <h2 id="reviews-h" className="text-3xl font-bold sm:text-4xl">
+            What our customers say
+          </h2>
+          <div className="mt-10 columns-1 gap-10 md:columns-2 lg:columns-3">
+            {testimonials.map((t) => (
+              <figure key={t.who} className="mb-10 break-inside-avoid border-l-4 border-lime pl-5">
+                <blockquote className="text-lg leading-relaxed">“{t.quote}”</blockquote>
+                <figcaption className="mt-3 text-ink-soft">{t.who}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </Container>
+      </section>
+    </>
+  );
+}

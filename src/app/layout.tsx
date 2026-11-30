@@ -1,0 +1,74 @@
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { MobileActionBar } from "@/components/MobileActionBar";
+import { pharmacy } from "@/content/site";
+
+const siteUrl = "https://csclinicpharmacy.com.au";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${pharmacy.name} | Success WA`,
+    template: `%s | ${pharmacy.name}`,
+  },
+  description:
+    "Family-owned pharmacy inside the Cockburn Health & Community Facility in Success, WA. Scripts, vaccinations, sleep apnoea testing and CPAP care. Open 8am to 8pm weekdays.",
+  openGraph: {
+    type: "website",
+    locale: "en_AU",
+    siteName: pharmacy.name,
+    images: ["/images/nick-and-steph.jpg"],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#005792",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Pharmacy",
+  name: pharmacy.name,
+  url: siteUrl,
+  telephone: "+61 8 9414 3851",
+  faxNumber: "+61 8 9414 3061",
+  email: pharmacy.email,
+  image: `${siteUrl}/images/nick-and-steph.jpg`,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: `${pharmacy.unit}, ${pharmacy.street}`,
+    addressLocality: pharmacy.suburb,
+    addressRegion: pharmacy.state,
+    postalCode: pharmacy.postcode,
+    addressCountry: "AU",
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "08:00",
+      closes: "20:00",
+    },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "17:00" },
+  ],
+  sameAs: [pharmacy.facebook, pharmacy.instagram],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-AU">
+      <body className="pb-16 sm:pb-0">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <MobileActionBar />
+      </body>
+    </html>
+  );
+}

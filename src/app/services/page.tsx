@@ -1,0 +1,74 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CallButton, Container, CrossList, PageHeader, TextLink } from "@/components/ui";
+import { serviceGroups } from "@/content/site";
+
+export const metadata: Metadata = {
+  title: "Services",
+  description:
+    "Pharmacist services, medication management, equipment hire, diabetes, asthma, baby care and wholistic health at Cockburn Super Clinic Pharmacy in Success, WA.",
+};
+
+export default function ServicesPage() {
+  return (
+    <>
+      <PageHeader
+        title="Services"
+        intro="Everything we offer, grouped by what you need. Not sure if we can help? Call us and ask."
+      >
+        <CallButton />
+      </PageHeader>
+
+      <Container className="grid gap-12 py-12 sm:py-16 lg:grid-cols-[14rem_1fr]">
+        <nav aria-label="Service groups" className="lg:sticky lg:top-28 lg:self-start">
+          <p className="font-bold">Jump to</p>
+          <ul className="mt-3 flex flex-wrap gap-2 lg:flex-col lg:gap-1">
+            {serviceGroups.map((g) => (
+              <li key={g.id}>
+                <a
+                  href={`#${g.id}`}
+                  className="block rounded-full border border-line px-3 py-1.5 text-sm hover:border-blue hover:text-blue lg:rounded-md lg:border-0 lg:px-2 lg:text-base"
+                >
+                  {g.title}
+                </a>
+              </li>
+            ))}
+            <li>
+              <Link
+                href="/sleep-apnoea"
+                className="block rounded-full border border-line px-3 py-1.5 text-sm hover:border-blue hover:text-blue lg:rounded-md lg:border-0 lg:px-2 lg:text-base"
+              >
+                Sleep apnoea and CPAP
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/vaccinations"
+                className="block rounded-full border border-line px-3 py-1.5 text-sm hover:border-blue hover:text-blue lg:rounded-md lg:border-0 lg:px-2 lg:text-base"
+              >
+                Vaccinations
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        <div className="space-y-12">
+          {serviceGroups.map((g) => (
+            <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`} className="border-t-2 border-sky pt-6">
+              <h2 id={`${g.id}-h`} className="text-3xl font-bold">
+                {g.title}
+              </h2>
+              {g.intro && <p className="mt-2 max-w-2xl text-lg text-ink-soft">{g.intro}</p>}
+              <CrossList items={g.items} className="mt-5 max-w-3xl sm:columns-2 sm:gap-10 [&>li]:break-inside-avoid" />
+              {g.id === "pharmacist-services" && (
+                <p className="mt-5">
+                  <TextLink href="/vaccinations">Vaccination costs and booking</TextLink>
+                </p>
+              )}
+            </section>
+          ))}
+        </div>
+      </Container>
+    </>
+  );
+}
