@@ -115,10 +115,10 @@ export default function Home() {
           <div className="flex flex-col-reverse gap-6 lg:relative lg:block lg:pb-36">
             <div className="hero-photo relative">
               <Image
-                src="/images/nick-and-steph.webp"
+                src="/images/pharmacists-prescriptions-counter.jpg"
                 alt="Pharmacists Steph and Nick Ng behind the dispensary counter"
-                width={1800}
-                height={1358}
+                width={2048}
+                height={1546}
                 priority
                 sizes="(min-width: 1024px) 620px, 100vw"
                 className="w-full rounded-2xl object-cover shadow-[0_30px_60px_-35px_rgb(13_43_64/0.6)]"
@@ -249,10 +249,10 @@ export default function Home() {
         <Container className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
           <div className="relative pb-0 lg:pr-12 lg:pb-20">
             <Image
-              src="/images/team.webp"
-              alt="The pharmacy team at the dispensary counter"
+              src="/images/team-three-staff.jpg"
+              alt="Nick and Steph with a member of the pharmacy team at the Health Advice counter"
               width={1600}
-              height={1101}
+              height={1200}
               sizes="(min-width: 1024px) 560px, 100vw"
               className="w-full rounded-2xl object-cover shadow-[0_30px_60px_-35px_rgb(13_43_64/0.6)]"
             />

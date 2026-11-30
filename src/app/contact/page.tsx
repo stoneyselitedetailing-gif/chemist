@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { FindUs } from "@/components/FindUs";
 import { Container } from "@/components/ui";
 import { Mail, Phone } from "lucide-react";
@@ -46,6 +47,22 @@ export default function ContactPage() {
             get back to you.
           </p>
         </section>
+      </Container>
+
+      <Container className="pb-16 sm:pb-20">
+        <figure>
+          <Image
+            src="/images/shopfront.jpg"
+            alt="The pharmacy's glass doors with Cockburn Super Clinic Pharmacy on the window"
+            width={2048}
+            height={1360}
+            sizes="(min-width: 1280px) 1200px, 100vw"
+            className="aspect-[21/9] w-full rounded-2xl object-cover"
+          />
+          <figcaption className="mt-3 text-ink-soft">
+            Look for our glass doors on the ground floor of the Cockburn Health &amp; Community Facility.
+          </figcaption>
+        </figure>
       </Container>
     </>
   );

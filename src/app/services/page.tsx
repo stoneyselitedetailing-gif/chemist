@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Accessibility,
@@ -49,6 +50,17 @@ export default function ServicesPage() {
       >
         <CallButton />
       </PageHeader>
+
+      <Container className="pt-10 sm:pt-12">
+        <Image
+          src="/images/store-floor-wide.jpg"
+          alt="Inside Cockburn Super Clinic Pharmacy: health advice, prescriptions and everyday health products"
+          width={2048}
+          height={1360}
+          sizes="(min-width: 1280px) 1200px, 100vw"
+          className="aspect-[21/9] w-full rounded-2xl object-cover"
+        />
+      </Container>
 
       <Container className="grid gap-12 py-12 sm:py-16 lg:grid-cols-[14rem_1fr]">
         <nav aria-label="Service groups" className="lg:sticky lg:top-28 lg:self-start">

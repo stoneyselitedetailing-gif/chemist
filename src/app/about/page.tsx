@@ -16,10 +16,10 @@ export default function AboutPage() {
 
       <Container className="grid items-start gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <Image
-          src="/images/nick-and-steph.webp"
+          src="/images/pharmacists-prescriptions-counter.jpg"
           alt="Steph and Nick Ng at the dispensary counter"
-          width={1600}
-          height={1208}
+          width={2048}
+          height={1546}
           sizes="(min-width: 1024px) 600px, 100vw"
           className="w-full rounded-2xl"
         />
@@ -42,6 +42,22 @@ export default function AboutPage() {
             us.”
           </p>
         </div>
+      </Container>
+
+      <Container className="pb-16 sm:pb-20">
+        <figure>
+          <Image
+            src="/images/team-three-staff.jpg"
+            alt="Nick and Steph with a member of the pharmacy team at the Health Advice counter"
+            width={1600}
+            height={1200}
+            sizes="(min-width: 1024px) 1000px, 100vw"
+            className="aspect-[16/9] w-full rounded-2xl object-cover object-top"
+          />
+          <figcaption className="mt-3 text-ink-soft">
+            Our team at the Health Advice counter. Ask any of us, we’re happy to help.
+          </figcaption>
+        </figure>
       </Container>
 
       <section id="reviews" aria-labelledby="reviews-h" className="bg-mist py-16 sm:py-20">
