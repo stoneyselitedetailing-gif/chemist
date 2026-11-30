@@ -15,14 +15,17 @@ export default function AboutPage() {
       <PageHeader title="About us" intro="A family-owned pharmacy, run by the two pharmacists who own it." />
 
       <Container className="grid items-start gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-        <Image
-          src="/images/pharmacists-prescriptions-counter.jpg"
-          alt="Steph and Nick Ng at the dispensary counter"
-          width={2048}
-          height={1546}
-          sizes="(min-width: 1024px) 600px, 100vw"
-          className="w-full rounded-2xl"
-        />
+        <figure>
+          <Image
+            src="/images/nick-steph-and-mum.webp"
+            alt="Nick and Steph Ng with their mother at the dispensary counter"
+            width={1600}
+            height={1101}
+            sizes="(min-width: 1024px) 600px, 100vw"
+            className="w-full rounded-2xl"
+          />
+          <figcaption className="mt-3 text-ink-soft">Nick and Steph with their mother, their mentor and role model.</figcaption>
+        </figure>
         <div className="space-y-4 text-lg">
           <h2 className="text-3xl font-bold">Nick and Steph Ng</h2>
           <p>

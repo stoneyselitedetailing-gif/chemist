@@ -249,10 +249,10 @@ export default function Home() {
         <Container className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
           <div className="relative pb-0 lg:pr-12 lg:pb-20">
             <Image
-              src="/images/team-three-staff.jpg"
-              alt="Nick and Steph with a member of the pharmacy team at the Health Advice counter"
+              src="/images/nick-steph-and-mum.webp"
+              alt="Nick and Steph Ng with their mother at the dispensary counter"
               width={1600}
-              height={1200}
+              height={1101}
               sizes="(min-width: 1024px) 560px, 100vw"
               className="w-full rounded-2xl object-cover shadow-[0_30px_60px_-35px_rgb(13_43_64/0.6)]"
             />
