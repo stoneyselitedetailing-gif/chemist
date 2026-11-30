@@ -46,7 +46,7 @@ export default function SleepPage() {
           </p>
         </section>
 
-        <section aria-labelledby="aftercare" className="rounded-lg bg-mist p-7 sm:p-9">
+        <section aria-labelledby="aftercare" className="rounded-2xl bg-mist p-7 sm:p-9">
           <h2 id="aftercare" className="text-3xl font-bold">
             Free aftercare when you buy your machine here
           </h2>

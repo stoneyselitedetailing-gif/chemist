@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_AU",
     siteName: pharmacy.name,
-    images: ["/images/nick-and-steph.jpg"],
+    images: ["/images/og.jpg"],
   },
 };
 
@@ -40,7 +40,7 @@ const jsonLd = {
   telephone: "+61 8 9414 3851",
   faxNumber: "+61 8 9414 3061",
   email: pharmacy.email,
-  image: `${siteUrl}/images/nick-and-steph.jpg`,
+  image: `${siteUrl}/images/og.jpg`,
   address: {
     "@type": "PostalAddress",
     streetAddress: `${pharmacy.unit}, ${pharmacy.street}`,

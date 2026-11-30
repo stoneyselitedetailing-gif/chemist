@@ -16,12 +16,12 @@ export default function AboutPage() {
 
       <Container className="grid items-start gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <Image
-          src="/images/nick-and-steph.jpg"
+          src="/images/nick-and-steph.webp"
           alt="Steph and Nick Ng at the dispensary counter"
           width={1600}
           height={1208}
           sizes="(min-width: 1024px) 600px, 100vw"
-          className="w-full rounded-lg"
+          className="w-full rounded-2xl"
         />
         <div className="space-y-4 text-lg">
           <h2 className="text-3xl font-bold">Nick and Steph Ng</h2>

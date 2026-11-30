@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { fullAddress, hoursSummary, nav, pharmacy } from "@/content/site";
 
@@ -6,7 +7,9 @@ export function Footer() {
     <footer className="bg-ink text-white/85">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="font-display text-2xl font-semibold text-white">{pharmacy.name}</p>
+          <span className="inline-block rounded-xl bg-white px-4 py-3">
+            <Image src="/images/logo.jpg" alt={pharmacy.name} width={581} height={232} className="h-12 w-auto" />
+          </span>
           <p className="mt-3 max-w-sm">
             Family owned and run by pharmacists {pharmacy.owners}, inside the {pharmacy.building}.
           </p>

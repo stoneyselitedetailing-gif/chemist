@@ -1,5 +1,5 @@
 import { pharmacy } from "@/content/site";
-import { PinIcon } from "./icons";
+import { MapPin } from "lucide-react";
 
 /**
  * Full-width Google Map at the bottom of every page, directly above the
@@ -23,9 +23,9 @@ export function MapBand() {
         href={pharmacy.mapsUrl}
         target="_blank"
         rel="noopener"
-        className="absolute bottom-5 left-4 inline-flex items-center gap-2 rounded-full bg-blue px-5 py-3 font-bold text-white shadow-lg hover:bg-blue-deep sm:left-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]"
+        className="btn absolute bottom-5 left-4 inline-flex min-h-12 items-center gap-2 rounded-full bg-blue px-5 py-3 font-bold text-white shadow-lg hover:bg-blue-deep sm:left-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]"
       >
-        <PinIcon className="size-4" />
+        <MapPin className="size-4" aria-hidden />
         Get directions
         <span className="sr-only">(opens Google Maps in a new tab)</span>
       </a>

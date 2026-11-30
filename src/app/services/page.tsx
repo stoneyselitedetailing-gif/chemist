@@ -1,7 +1,38 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import {
+  Accessibility,
+  Baby,
+  Droplet,
+  Footprints,
+  Leaf,
+  Pill,
+  Stethoscope,
+  Wind,
+  type LucideIcon,
+} from "lucide-react";
 import { CallButton, Container, CrossList, PageHeader, TextLink } from "@/components/ui";
 import { serviceGroups } from "@/content/site";
+
+const groupIcons: Record<string, LucideIcon> = {
+  "pharmacist-services": Stethoscope,
+  "medication-management": Pill,
+  equipment: Accessibility,
+  diabetes: Droplet,
+  asthma: Wind,
+  babies: Baby,
+  feet: Footprints,
+  wholistic: Leaf,
+};
+
+function GroupIcon({ id }: { id: string }) {
+  const Icon = groupIcons[id] ?? Stethoscope;
+  return (
+    <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-mist text-blue">
+      <Icon className="size-6" aria-hidden />
+    </span>
+  );
+}
 
 export const metadata: Metadata = {
   title: "Services",
@@ -52,12 +83,15 @@ export default function ServicesPage() {
           </ul>
         </nav>
 
-        <div className="space-y-12">
+        <div className="space-y-6">
           {serviceGroups.map((g) => (
-            <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`} className="border-t-2 border-sky pt-6">
-              <h2 id={`${g.id}-h`} className="text-3xl font-bold">
-                {g.title}
-              </h2>
+            <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`} className="scroll-mt-28 rounded-2xl border border-line p-6 sm:p-8">
+              <div className="flex items-center gap-4">
+                <GroupIcon id={g.id} />
+                <h2 id={`${g.id}-h`} className="text-3xl font-bold">
+                  {g.title}
+                </h2>
+              </div>
               {g.intro && <p className="mt-2 max-w-2xl text-lg text-ink-soft">{g.intro}</p>}
               <CrossList items={g.items} className="mt-5 max-w-3xl sm:columns-2 sm:gap-10 [&>li]:break-inside-avoid" />
               {g.id === "pharmacist-services" && (

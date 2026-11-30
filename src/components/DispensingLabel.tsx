@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { pharmacy, fullAddress } from "@/content/site";
-import { openStatus, type OpenStatus } from "@/lib/hours";
+import { useOpenStatus } from "@/lib/useOpenStatus";
 
 /**
  * Opening hours and contact details, laid out like the label a pharmacist
@@ -10,18 +9,11 @@ import { openStatus, type OpenStatus } from "@/lib/hours";
  * in the small print below a tear line.
  */
 export function DispensingLabel({ className = "" }: { className?: string }) {
-  const [status, setStatus] = useState<OpenStatus | null>(null);
-
-  useEffect(() => {
-    const update = () => setStatus(openStatus());
-    update();
-    const id = setInterval(update, 60_000);
-    return () => clearInterval(id);
-  }, []);
+  const status = useOpenStatus();
 
   return (
     <div
-      className={`rounded-lg border border-line bg-white text-ink shadow-[0_1px_0_var(--color-line),0_18px_40px_-24px_rgb(13_43_64/0.45)] ${className}`}
+      className={`overflow-hidden rounded-xl border border-line border-t-4 border-t-blue bg-white text-ink shadow-[0_2px_0_var(--color-line),0_30px_60px_-30px_rgb(13_43_64/0.55)] ${className}`}
     >
       <div className="px-5 pt-5 pb-4 sm:px-6">
         <p className="flex items-center gap-2.5 font-bold" aria-live="polite">

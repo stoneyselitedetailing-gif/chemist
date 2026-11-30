@@ -69,7 +69,45 @@ p {
   height: 4px;
 }
 
+a,
+button {
+  cursor: pointer;
+}
+
+/* Buttons and links respond to touch and hover. */
+.btn {
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 120ms ease;
+}
+.btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* The brand cross from the logo, used as a large background motif. */
+.brand-cross {
+  clip-path: polygon(33% 0, 67% 0, 67% 33%, 100% 33%, 100% 67%, 67% 67%, 67% 100%, 33% 100%, 33% 67%, 0 67%, 0 33%, 33% 33%);
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  /* One orchestrated moment: the hero photo settles, then the label is "stuck on". */
+  .hero-photo {
+    animation: hero-photo 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-label {
+    animation: hero-label 650ms cubic-bezier(0.2, 0.8, 0.2, 1.1) 380ms both;
+  }
+  @keyframes hero-photo {
+    from { opacity: 0; transform: scale(1.03); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes hero-label {
+    from { opacity: 0; transform: translateY(18px) rotate(-1.5deg); }
+    to { opacity: 1; transform: none; }
+  }
+
   .status-dot {
     animation: pulse 2.4s ease-in-out infinite;
   }

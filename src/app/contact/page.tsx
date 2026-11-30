@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { FindUs } from "@/components/FindUs";
 import { Container } from "@/components/ui";
-import { MailIcon, PhoneIcon } from "@/components/icons";
+import { Mail, Phone } from "lucide-react";
 import { pharmacy } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -22,13 +22,13 @@ export default function ContactPage() {
           </h2>
           <ul className="mt-5 space-y-4 text-lg">
             <li className="flex items-center gap-3">
-              <PhoneIcon className="size-5 text-blue" />
+              <Phone className="size-5 text-blue" aria-hidden />
               <a href={pharmacy.phoneHref} className="font-bold text-blue underline underline-offset-4">
                 {pharmacy.phone}
               </a>
             </li>
             <li className="flex items-center gap-3">
-              <MailIcon className="size-5 text-blue" />
+              <Mail className="size-5 text-blue" aria-hidden />
               <a href={`mailto:${pharmacy.email}`} className="font-bold text-blue underline underline-offset-4">
                 {pharmacy.email}
               </a>

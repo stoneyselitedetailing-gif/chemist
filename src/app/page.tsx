@@ -1,109 +1,192 @@
 import Image from "next/image";
 import Link from "next/link";
+import {
+  Accessibility,
+  ArrowRight,
+  Baby,
+  Banknote,
+  Car,
+  Clock,
+  Droplet,
+  Leaf,
+  Moon,
+  Package,
+  PackageSearch,
+  Pill,
+  Quote,
+  Smartphone,
+  Stethoscope,
+  Syringe,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { DispensingLabel } from "@/components/DispensingLabel";
-import { BookButton, CallButton, Container, TextLink } from "@/components/ui";
 import { FindUs } from "@/components/FindUs";
+import { BookButton, BrandCross, CallButton, Container, SectionHeading, TextLink } from "@/components/ui";
 import { convenience, testimonials } from "@/content/site";
 
-const moreServices = [
+const proof: { icon: LucideIcon; title: string; text: string }[] = [
+  { icon: Clock, title: "Open until 8pm", text: "Monday to Friday, and Saturday 9am to 5pm" },
+  { icon: Users, title: "35 years’ experience", text: "Shared by pharmacists Nick and Steph Ng" },
+  { icon: Moon, title: "Sleep tests, no referral", text: "A specialist’s report in about 5 days" },
+  { icon: Car, title: "Underground parking", text: "Inside the Cockburn Health & Community Facility" },
+];
+
+const moreServices: { href: string; icon: LucideIcon; title: string; text: string }[] = [
   {
     href: "/services#pharmacist-services",
+    icon: Stethoscope,
     title: "Pharmacist services",
     text: "UTI treatment, medical certificates, emergency contraception and injections, without a GP visit.",
   },
   {
     href: "/services#medication-management",
+    icon: Pill,
     title: "Managing your medicines",
     text: "Webster-paks, scripts on file, SMS reminders when a script is due, and MedsChecks.",
   },
   {
     href: "/services#equipment",
+    icon: Accessibility,
     title: "Equipment hire",
     text: "Crutches, wheelchairs, breast pumps, shower and toilet chairs, plus braces and supports.",
   },
   {
     href: "/services#diabetes",
+    icon: Droplet,
     title: "Diabetes and asthma",
     text: "NDSS supplies, glucose monitors, CGM consumables, spacers and inhaler technique checks.",
   },
   {
     href: "/services#babies",
+    icon: Baby,
     title: "Babies and new parents",
     text: "Baby scales, breast pumps to buy or hire, bottles and soothers.",
   },
   {
     href: "/services#wholistic",
+    icon: Leaf,
     title: "Wholistic health",
     text: "Practitioner vitamins, a gut health clinic, naturopath visits and medicinal cannabis.",
   },
 ];
 
+const counterIcons: LucideIcon[] = [Package, Banknote, PackageSearch, Smartphone];
+
+function FactChips({ items, tone }: { items: string[]; tone: "light" | "dark" }) {
+  return (
+    <ul className="mt-6 flex flex-wrap gap-2">
+      {items.map((f) => (
+        <li
+          key={f}
+          className={`rounded-full px-3.5 py-1.5 text-sm font-bold ${
+            tone === "light" ? "bg-white text-ink ring-1 ring-amber/40" : "bg-white/10 text-white ring-1 ring-white/20"
+          }`}
+        >
+          {f}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function Home() {
+  const [featured, ...otherReviews] = testimonials;
+
   return (
     <>
       {/* Hero */}
-      <section className="overflow-hidden">
-        <Container className="grid items-center gap-10 py-10 sm:py-14 lg:grid-cols-[1fr_1.1fr] lg:gap-14 lg:py-20">
+      <section className="relative overflow-hidden">
+        <Container className="relative grid items-center gap-10 pt-10 pb-12 sm:pt-14 lg:grid-cols-[1fr_1.12fr] lg:gap-16 lg:pt-16 lg:pb-20">
           <div>
-            <h1 className="text-[2.6rem] font-bold sm:text-6xl">
+            <h1 className="text-[2.75rem] leading-[1.02] font-bold sm:text-6xl lg:text-[4.25rem]">
               Your family pharmacy at the Cockburn Super Clinic
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-ink-soft sm:text-xl">
-              Scripts, vaccinations, sleep apnoea testing and straight answers from Nick and Steph Ng,
-              brothers and second-generation pharmacists in Success.
+            <p className="mt-6 max-w-xl text-lg text-ink-soft sm:text-xl">
+              Scripts, vaccinations, sleep apnoea testing and straight answers from Nick and Steph Ng, brothers
+              and second-generation pharmacists in Success.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <CallButton />
-              <BookButton />
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <CallButton className="w-full sm:w-auto" />
+              <BookButton className="w-full sm:w-auto" />
             </div>
           </div>
 
-          <div className="flex flex-col-reverse gap-6 lg:relative lg:block lg:pb-40">
-            <Image
-              src="/images/nick-and-steph.jpg"
-              alt="Pharmacists Steph and Nick Ng behind the dispensary counter"
-              width={1600}
-              height={1208}
-              priority
-              sizes="(min-width: 1024px) 600px, 100vw"
-              className="w-full rounded-lg object-cover"
-            />
-            <DispensingLabel className="lg:absolute lg:bottom-0 lg:-left-6 lg:w-[26rem]" />
+          <div className="flex flex-col-reverse gap-6 lg:relative lg:block lg:pb-36">
+            <div className="hero-photo relative">
+              <Image
+                src="/images/nick-and-steph.webp"
+                alt="Pharmacists Steph and Nick Ng behind the dispensary counter"
+                width={1800}
+                height={1358}
+                priority
+                sizes="(min-width: 1024px) 620px, 100vw"
+                className="w-full rounded-2xl object-cover shadow-[0_30px_60px_-35px_rgb(13_43_64/0.6)]"
+              />
+            </div>
+            <DispensingLabel className="hero-label lg:absolute lg:bottom-0 lg:-left-8 lg:w-[26rem]" />
           </div>
         </Container>
       </section>
 
+      {/* Proof */}
+      <section aria-label="Why locals choose us">
+        <Container>
+          <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {proof.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="flex gap-4 bg-white p-5 lg:flex-col lg:gap-4 lg:p-6">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-mist text-blue">
+                  <Icon className="size-5" aria-hidden />
+                </span>
+                <div>
+                  <p className="font-display text-[1.0625rem] leading-tight font-bold">{title}</p>
+                  <p className="mt-1 text-[0.9375rem] leading-snug text-ink-soft">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
       {/* Two things they're known for */}
-      <section aria-labelledby="known-for" className="pb-6">
+      <section aria-labelledby="known-for" className="pt-16 pb-20 sm:pt-20">
         <Container>
           <h2 id="known-for" className="sr-only">
             Main services
           </h2>
           <div className="grid gap-5 lg:grid-cols-2">
-            <article className="rounded-lg bg-[#fff4e3] p-7 sm:p-9">
-              <h3 className="text-3xl font-bold">Vaccinations for everyone aged 5 and over</h3>
-              <p className="mt-3 max-w-lg text-ink-soft">
-                Flu, COVID-19, whooping cough, MMR, HPV and the free pregnancy vaccines. Book online, or
-                walk in and we’ll fit you in when we can.
+            <article className="relative overflow-hidden rounded-2xl bg-[#fff4e3] p-7 sm:p-10">
+              <span className="grid size-14 place-items-center rounded-2xl bg-amber text-ink">
+                <Syringe className="size-7" aria-hidden />
+              </span>
+              <h3 className="mt-6 text-3xl font-bold sm:text-[2.1rem]">Vaccinations for everyone aged 5 and over</h3>
+              <p className="mt-3 max-w-lg text-lg text-ink-soft">
+                Flu, COVID-19, whooping cough, MMR, HPV and the free pregnancy vaccines. Book online, or walk in
+                and we’ll fit you in when we can.
               </p>
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <FactChips tone="light" items={["Ages 5 and over", "$15 admin fee", "Walk-ins when we can"]} />
+              <div className="relative mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <BookButton label="Book online" />
                 <TextLink href="/vaccinations">Costs and what to bring</TextLink>
               </div>
             </article>
 
-            <article className="rounded-lg bg-ink p-7 text-white sm:p-9">
-              <h3 className="text-3xl font-bold">Sleep apnoea testing, no referral needed</h3>
-              <p className="mt-3 max-w-lg text-white/80">
-                Take a sleep test at home and get a sleep specialist’s report in about 5 days. We trial,
-                set up and service CPAP machines from every major brand, with free aftercare for the life of
-                any machine you buy here.
+            <article className="relative overflow-hidden rounded-2xl bg-ink p-7 text-white sm:p-10">
+              <span className="grid size-14 place-items-center rounded-2xl bg-sky text-ink">
+                <Moon className="size-7" aria-hidden />
+              </span>
+              <h3 className="mt-6 text-3xl font-bold sm:text-[2.1rem]">Sleep apnoea testing, no referral needed</h3>
+              <p className="mt-3 max-w-lg text-lg text-white/75">
+                Take a sleep test at home and get a sleep specialist’s report. We trial, set up and service CPAP
+                machines from every major brand, with free aftercare for any machine you buy here.
               </p>
+              <FactChips tone="dark" items={["No GP referral", "Report in about 5 days", "$50 same-day CPAP service"]} />
               <Link
                 href="/sleep-apnoea"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-bold text-ink hover:bg-sky"
+                className="btn relative mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-ink hover:bg-sky"
               >
-                Sleep apnoea and CPAP care
+                Sleep apnoea care
+                <ArrowRight className="size-4" aria-hidden />
               </Link>
             </article>
           </div>
@@ -111,22 +194,30 @@ export default function Home() {
       </section>
 
       {/* Everything else */}
-      <section aria-labelledby="also" className="py-16 sm:py-20">
+      <section aria-labelledby="also" className="bg-mist py-20 sm:py-24">
         <Container>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="also" className="text-3xl font-bold sm:text-4xl">
-              What else we can help with
-            </h2>
-            <TextLink href="/services">See every service</TextLink>
-          </div>
-          <ul className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-            {moreServices.map((s) => (
-              <li key={s.href} className="border-t-2 border-sky py-5">
-                <Link href={s.href} className="group block">
-                  <h3 className="text-xl font-bold group-hover:text-blue group-hover:underline group-hover:underline-offset-4">
-                    {s.title}
-                  </h3>
-                  <p className="mt-1.5 text-ink-soft">{s.text}</p>
+          <SectionHeading
+            id="also"
+            title="Everything else, under one roof"
+            intro="From a script reminder to a wheelchair for the weekend, ask us first."
+            action={<TextLink href="/services">See every service</TextLink>}
+          />
+          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            {moreServices.map(({ href, icon: Icon, title, text }) => (
+              <li key={href} className="bg-white">
+                <Link
+                  href={href}
+                  className="group flex h-full flex-col p-7 transition-colors hover:bg-[#fbfdfe] focus-visible:relative"
+                >
+                  <span className="grid size-12 place-items-center rounded-xl bg-mist text-blue transition-colors group-hover:bg-blue group-hover:text-white">
+                    <Icon className="size-6" aria-hidden />
+                  </span>
+                  <h3 className="mt-5 text-xl font-bold">{title}</h3>
+                  <p className="mt-2 text-ink-soft">{text}</p>
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-5 font-bold text-blue">
+                    Learn more
+                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                  </span>
                 </Link>
               </li>
             ))}
@@ -134,72 +225,124 @@ export default function Home() {
         </Container>
       </section>
 
+      {/* Convenience */}
+      <section aria-labelledby="counter" className="py-20 sm:py-24">
+        <Container>
+          <SectionHeading id="counter" title="Also at the counter" />
+          <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {convenience.map((c, i) => {
+              const Icon = counterIcons[i];
+              return (
+                <div key={c.title}>
+                  <Icon className="size-7 text-blue" aria-hidden />
+                  <h3 className="mt-4 text-xl font-bold">{c.title}</h3>
+                  <p className="mt-2 text-ink-soft">{c.text}</p>
+                </div>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+
       {/* About */}
-      <section aria-labelledby="about" className="bg-mist py-16 sm:py-20">
-        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <Image
-            src="/images/pharmacy-floor.jpg"
-            alt="Inside the pharmacy: health aids, first aid and everyday products"
-            width={1600}
-            height={1200}
-            sizes="(min-width: 1024px) 560px, 100vw"
-            className="w-full rounded-lg"
-          />
+      <section aria-labelledby="about" className="bg-mist py-20 sm:py-28">
+        <Container className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
+          <div className="relative pb-0 lg:pr-12 lg:pb-20">
+            <Image
+              src="/images/team.webp"
+              alt="The pharmacy team at the dispensary counter"
+              width={1600}
+              height={1101}
+              sizes="(min-width: 1024px) 560px, 100vw"
+              className="w-full rounded-2xl object-cover shadow-[0_30px_60px_-35px_rgb(13_43_64/0.6)]"
+            />
+            <Image
+              src="/images/entrance.webp"
+              alt="Inside the pharmacy, with the health advice and prescriptions counters"
+              width={1400}
+              height={1050}
+              sizes="260px"
+              className="absolute right-0 bottom-0 hidden w-[46%] rounded-xl border-[6px] border-white object-cover shadow-xl lg:block"
+            />
+          </div>
           <div>
-            <h2 id="about" className="text-3xl font-bold sm:text-4xl">
-              Two brothers, 35 years of pharmacy between them
-            </h2>
-            <p className="mt-5 text-lg">
-              Steph and Nick Ng own and run the pharmacy themselves. Nick has looked after the Cockburn
-              community since 2003. They learned the job from their mother, who was a community pharmacist
-              at Northlake Pharmacy in Myaree.
+            <SectionHeading id="about" title="Two brothers, 35 years of pharmacy between them" />
+            <p className="mt-6 text-lg">
+              Steph and Nick Ng own and run the pharmacy themselves. Nick has looked after the Cockburn community
+              since 2003. They learned the job from their mother, who was a community pharmacist at Northlake
+              Pharmacy in Myaree.
             </p>
             <p className="mt-4 text-lg">
               Customers say they remember names, take time to explain medicines and track down stock other
               pharmacies don’t carry.
             </p>
-            <div className="mt-6">
-              <TextLink href="/about">About us</TextLink>
+            <dl className="mt-8 grid grid-cols-3 gap-4 border-y border-line py-6 [&>div]:flex [&>div]:flex-col-reverse [&>div]:justify-end">
+              <div>
+                <dt className="text-sm text-ink-soft">Serving Cockburn since</dt>
+                <dd className="font-display text-3xl font-bold text-blue">2003</dd>
+              </div>
+              <div>
+                <dt className="text-sm text-ink-soft">Years of experience</dt>
+                <dd className="font-display text-3xl font-bold text-blue">35</dd>
+              </div>
+              <div>
+                <dt className="text-sm text-ink-soft">Generation of pharmacists</dt>
+                <dd className="font-display text-3xl font-bold text-blue">2nd</dd>
+              </div>
+            </dl>
+            <div className="mt-8">
+              <TextLink href="/about">Meet Nick and Steph</TextLink>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* Reviews */}
-      <section aria-labelledby="reviews" className="py-16 sm:py-20">
+      {/* Reviews, then the call to action */}
+      <section aria-labelledby="reviews" className="py-20 sm:py-24">
         <Container>
-          <h2 id="reviews" className="text-3xl font-bold sm:text-4xl">
-            What locals say
-          </h2>
-          <div className="mt-8 grid gap-8 md:grid-cols-3">
-            {testimonials.slice(0, 3).map((t) => (
-              <figure key={t.who} className="border-l-4 border-lime pl-5">
-                <blockquote className="text-lg leading-relaxed">“{t.quote}”</blockquote>
-                <figcaption className="mt-3 text-ink-soft">{t.who}</figcaption>
-              </figure>
-            ))}
-          </div>
-          <div className="mt-8">
-            <TextLink href="/about#reviews">Read more reviews</TextLink>
+          <SectionHeading
+            id="reviews"
+            title="What locals say"
+            intro="From customers in South Lake, Yangebup, Treeby, Bibra Lake and around Cockburn."
+            action={<TextLink href="/about#reviews">Read more reviews</TextLink>}
+          />
+          <div className="mt-12 grid gap-6 lg:grid-cols-[1.25fr_1fr]">
+            <figure className="relative overflow-hidden rounded-2xl bg-blue p-8 text-white sm:p-12">
+              <Quote className="size-10 text-sky" aria-hidden />
+              <blockquote className="relative mt-5 font-display text-2xl leading-snug font-semibold sm:text-[1.75rem]">
+                {featured.quote}
+              </blockquote>
+              <figcaption className="mt-6 text-white/75">{featured.who}</figcaption>
+            </figure>
+            <div className="grid gap-6">
+              {otherReviews.slice(0, 2).map((t) => (
+                <figure key={t.who} className="rounded-2xl border border-line p-7">
+                  <blockquote className="text-lg leading-relaxed">“{t.quote}”</blockquote>
+                  <figcaption className="mt-4 font-bold text-ink-soft">{t.who}</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </Container>
       </section>
 
-      {/* Convenience */}
-      <section aria-labelledby="counter" className="border-t border-line py-16 sm:py-20">
-        <Container>
-          <h2 id="counter" className="text-3xl font-bold sm:text-4xl">
-            Also at the counter
-          </h2>
-          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {convenience.map((c) => (
-              <div key={c.title}>
-                <h3 className="text-xl font-bold">{c.title}</h3>
-                <p className="mt-2 text-ink-soft">{c.text}</p>
-              </div>
-            ))}
+      <section aria-labelledby="ask" className="px-4 pb-20 sm:px-6 sm:pb-24">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-ink px-7 py-12 text-white sm:px-14 sm:py-16">
+          <BrandCross className="top-1/2 right-14 hidden size-52 -translate-y-1/2 bg-blue md:block" />
+          <BrandCross className="top-1/2 right-[7.75rem] hidden size-[4.5rem] -translate-y-1/2 bg-sky md:block" />
+          <div className="relative max-w-2xl">
+            <h2 id="ask" className="text-[2rem] font-bold sm:text-5xl">
+              Questions about a medicine? Ask a pharmacist.
+            </h2>
+            <p className="mt-4 text-lg text-white/75">
+              Call us or drop in. We’re open until 8pm on weekdays and 5pm on Saturdays.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <CallButton variant="light" />
+              <BookButton />
+            </div>
           </div>
-        </Container>
+        </div>
       </section>
 
       <FindUs />
