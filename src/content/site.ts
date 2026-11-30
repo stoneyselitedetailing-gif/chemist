@@ -296,45 +296,59 @@ export const convenience = [
   },
 ];
 
+// Google rating shown beside the reviews. Update these when the listing changes.
+export const googleRating = { score: 4.8, count: 76 };
+
+// Real Google reviews, quoted as written (lightly trimmed).
+// AHPRA rules: only use reviews about service, staff, price or location,
+// never ones about treatment results or clinical care.
 export const testimonials = [
   {
     quote:
-      "Steph and Nick make this chemist a step above the rest, always super helpful and friendly. Really understanding and empathetic especially with some difficult conversations. They remember mine and my children’s names.",
-    who: "CJ, Yangebup",
+      "By far the best pharmacy I’ve been to! Even when I moved house further away I still prefer to use this pharmacy as they are like family, all the staff there will go above and beyond to help their customers.",
+    who: "Michael H.",
   },
   {
     quote:
-      "So helpful with my husband’s meds for heart patient. They redid prescriptions and contact him when renewal needed.",
-    who: "GA, South Lake",
-  },
-  {
-    quote: "Handy location and open later than most. Very helpful.",
-    who: "MH, Jandakot",
+      "The owners Steph and Nic both work at the store themselves serving customers, and are really personable, friendly and trustworthy. They are super competitive with pricing, and their service is incredibly fast.",
+    who: "Holly R.",
   },
   {
     quote:
-      "I booked for my COVID vaccination there and found them very caring and professional. They stock medical supplies and devices you can barely find in any other pharmacy.",
-    who: "EA, Bibra Lake",
-  },
-  {
-    quote: "Went the extra mile to ensure we got the meds we needed for our baby.",
-    who: "JF, South Lake",
+      "These chemists are fast, professional, and super knowledgeable. They always go above and beyond with good old fashioned customer service which is why we chose to swap from our closer local chemist to these guys.",
+    who: "Jodi W.",
   },
   {
     quote:
-      "Fast, always get it right, and help you out when you’ve just injured yourself, with the correct equipment and aids in the right size. The shop is always clean and easy to get around with a walker.",
-    who: "MS, South Lake",
+      "Both Nick and Steph remembered my name and my needs from my second visit. Such a genuine family run business.",
+    who: "Condee M.",
   },
   {
-    quote: "Very friendly, accommodating and helpful. No question was dumb.",
-    who: "RM, Yangebup",
+    quote:
+      "If they haven’t got a product they will get it in for you. They are situated in the Integrated Health Building in Cockburn, close to many amenities in the same building, parking under building.",
+    who: "Averil S.",
   },
   {
-    quote: "So glad to know about this pharmacy after moving into the area. So handy being close to the super clinic!",
-    who: "KP, Treeby",
+    quote: "Highly recommend this pharmacy. They are happy to price match and always provide kind and welcoming service.",
+    who: "Tayla M.",
   },
   {
-    quote: "Friendly, informative and very patient. Beautifully clean and modern premises too.",
-    who: "MB, South Lake",
+    quote:
+      "Always greeted with a smile, shown respect and provided with genuine caring advice and never pushy. Top pharmacy.",
+    who: "Jenny M.",
+  },
+  {
+    quote:
+      "Steph also didn’t have what I needed in stock but said, let’s find an alternative. That is the real difference between customer sales and customer service.",
+    who: "Charlie G.",
+  },
+  {
+    quote: "Nick and Steph are amazing. Nothing is too difficult for them to manage! They are super approachable, quick and competitively priced.",
+    who: "Madison",
+  },
+  {
+    quote:
+      "The best chemist south of the river. Been going there since the opening. Thank you team for your amazing effort.",
+    who: "Frank & Cheryl L.",
   },
 ];
