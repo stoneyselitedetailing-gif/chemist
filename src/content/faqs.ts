@@ -99,6 +99,11 @@ export const faqGroups: FaqGroup[] = [
         a: "Yes. A fee applies.",
       },
       {
+        q: "Can you help me quit smoking?",
+        a: "Yes. Talk to one of our pharmacists about making a plan and the options that could suit you, including nicotine replacement therapy. Quitline also offers free support on 13 7848.",
+        link: { href: "/services/quit-smoking", label: "Read about quitting smoking" },
+      },
+      {
         q: "Where can I get rid of used needles?",
         a: "We sell sharps packs and run a sharps disposal service.",
       },

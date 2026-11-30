@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ExternalLink, LifeBuoy, Phone } from "lucide-react";
 import { BookButton, CallButton, Container, CrossList, PageHeader, TextLink } from "@/components/ui";
 import { faqGroups } from "@/content/faqs";
 import { serviceDetails } from "@/content/serviceDetails";
@@ -70,6 +70,29 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             <CrossList items={group.items} className="mt-5 text-lg sm:columns-2 sm:gap-10 [&>li]:break-inside-avoid" />
           </section>
 
+          {detail.tips && detail.tips.length > 0 && (
+            <section aria-labelledby="tips">
+              <h2 id="tips" className="text-3xl font-bold">
+                Good to know
+              </h2>
+              <CrossList items={detail.tips} className="mt-5 max-w-prose text-lg" />
+            </section>
+          )}
+
+          {detail.getHelp && detail.getHelp.length > 0 && (
+            <section aria-labelledby="get-help" className="rounded-2xl border border-amber/50 bg-[#fff4e3] p-6 sm:p-8">
+              <h2 id="get-help" className="flex items-center gap-3 text-2xl font-bold">
+                <LifeBuoy className="size-6 shrink-0 text-amber-deep" aria-hidden />
+                When to get help
+              </h2>
+              <ul className="mt-4 max-w-prose space-y-3 text-lg">
+                {detail.getHelp.map((g) => (
+                  <li key={g}>{g}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {faqs.length > 0 && (
             <section aria-labelledby="faqs">
               <h2 id="faqs" className="text-3xl font-bold">
@@ -109,6 +132,43 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               <BookButton />
             </div>
           </div>
+
+          {detail.contacts && detail.contacts.length > 0 && (
+            <div>
+              <h2 className="text-xl font-bold">Useful contacts</h2>
+              <ul className="mt-3 space-y-4">
+                {detail.contacts.map((c) => (
+                  <li key={c.name} className="rounded-xl border border-line p-4">
+                    <p className="font-bold">{c.name}</p>
+                    <p className="mt-1 text-ink-soft">{c.detail}</p>
+                    <div className="mt-2 flex flex-wrap gap-x-5">
+                      {c.phone && (
+                        <a
+                          href={`tel:${c.phone.replace(/\s/g, "")}`}
+                          className="inline-flex min-h-11 items-center gap-2 font-bold text-blue underline decoration-sky decoration-2 underline-offset-4"
+                        >
+                          <Phone className="size-4" aria-hidden />
+                          <span className="tel">{c.phone}</span>
+                        </a>
+                      )}
+                      {c.href && (
+                        <a
+                          href={c.href}
+                          target="_blank"
+                          rel="noopener"
+                          className="inline-flex min-h-11 items-center gap-1.5 font-bold text-blue underline decoration-sky decoration-2 underline-offset-4"
+                        >
+                          Visit website
+                          <ExternalLink className="size-3.5" aria-hidden />
+                          <span className="sr-only">for {c.name} (opens in a new tab)</span>
+                        </a>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {detail.related && detail.related.length > 0 && (
             <div>

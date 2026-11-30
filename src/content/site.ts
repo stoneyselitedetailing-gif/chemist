@@ -171,7 +171,17 @@ export const serviceGroups: ServiceGroup[] = [
       "Practitioner vitamins: BioCeuticals, Designs for Health and Herbs of Gold",
       "Gut health clinic",
       "Naturopath appointments with The Wellness Avenue",
-      "Support to quit smoking: talk to a pharmacist",
+    ],
+  },
+  {
+    id: "quit-smoking",
+    title: "Quit smoking",
+    intro: "Help to make a plan and stick with it, whenever you’re ready.",
+    items: [
+      "A chat with a pharmacist about quitting",
+      "Advice on nicotine replacement therapy, such as patches, gum and lozenges",
+      "Tips for handling cravings and withdrawal",
+      "Help to find out about prescription options from your GP",
     ],
   },
 ];
