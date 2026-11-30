@@ -94,7 +94,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="flex flex-col-reverse gap-6 lg:relative lg:block lg:pb-36">
+          <div className="flex flex-col-reverse gap-6 lg:flex-col lg:gap-0">
             <div className="hero-photo relative">
               <Image
                 src="/images/pharmacists-prescriptions-counter.jpg"
@@ -106,7 +106,7 @@ export default function Home() {
                 className="w-full rounded-2xl object-cover shadow-raised ring-1 ring-line"
               />
             </div>
-            <DispensingLabel className="hero-label lg:absolute lg:bottom-0 lg:-left-8 lg:w-[26rem]" />
+            <DispensingLabel className="hero-label relative lg:-mt-8 lg:ml-6 lg:w-[26rem]" />
           </div>
         </Container>
       </section>
