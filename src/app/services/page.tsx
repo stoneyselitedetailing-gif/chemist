@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Accessibility,
+  ArrowRight,
   Baby,
   Droplet,
   Footprints,
@@ -106,11 +107,19 @@ export default function ServicesPage() {
               </div>
               {g.intro && <p className="mt-2 max-w-2xl text-lg text-ink-soft">{g.intro}</p>}
               <CrossList items={g.items} className="mt-5 max-w-3xl sm:columns-2 sm:gap-10 [&>li]:break-inside-avoid" />
-              {g.id === "pharmacist-services" && (
-                <p className="mt-5">
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Link
+                  href={`/services/${g.id}`}
+                  className="btn inline-flex min-h-12 items-center gap-2 rounded-full bg-blue px-6 py-3 font-bold text-white hover:bg-blue-deep"
+                >
+                  Learn more
+                  <span className="sr-only"> about {g.title.toLowerCase()}</span>
+                  <ArrowRight className="size-4" aria-hidden />
+                </Link>
+                {g.id === "pharmacist-services" && (
                   <TextLink href="/vaccinations">See vaccination costs and booking</TextLink>
-                </p>
-              )}
+                )}
+              </div>
             </section>
           ))}
         </div>

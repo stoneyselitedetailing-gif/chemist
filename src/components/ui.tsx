@@ -15,27 +15,32 @@ export function BrandCross({ className = "" }: { className?: string }) {
 export function PageHeader({
   title,
   intro,
+  parents = [],
   children,
 }: {
   title: string;
   intro?: string;
+  /** Pages between Home and this one, e.g. Services on a service page. */
+  parents?: { href: string; label: string }[];
   children?: React.ReactNode;
 }) {
+  const crumbLink =
+    "inline-flex min-h-11 items-center text-blue underline decoration-sky decoration-2 underline-offset-4 hover:decoration-blue";
   return (
     <div className="relative overflow-hidden border-b border-line bg-mist">
       <BrandCross className="top-1/2 right-16 hidden size-56 -translate-y-1/2 bg-sky/45 lg:block lg:right-28" />
       <BrandCross className="top-1/2 right-[8.625rem] hidden size-[4.75rem] -translate-y-1/2 bg-white lg:block lg:right-[11.625rem]" />
       <Container className="relative py-12 sm:py-20 lg:pr-80">
         <nav aria-label="Breadcrumb">
-          <ol className="flex items-center gap-1.5 text-sm text-ink-soft">
-            <li>
-              <Link href="/" className="inline-flex min-h-11 items-center text-blue underline decoration-sky decoration-2 underline-offset-4 hover:decoration-blue">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden>
-              <ChevronRight className="size-3.5" />
-            </li>
+          <ol className="flex flex-wrap items-center gap-x-1.5 text-sm text-ink-soft">
+            {[{ href: "/", label: "Home" }, ...parents].map((c) => (
+              <li key={c.href} className="flex items-center gap-1.5">
+                <Link href={c.href} className={crumbLink}>
+                  {c.label}
+                </Link>
+                <ChevronRight className="size-3.5" aria-hidden />
+              </li>
+            ))}
             <li aria-current="page" className="font-bold text-ink">
               {title}
             </li>

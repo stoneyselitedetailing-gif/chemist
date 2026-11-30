@@ -27,32 +27,32 @@ const proof: { icon: LucideIcon; title: string; text: string }[] = [
 
 const moreServices: { href: string; title: string; text: string }[] = [
   {
-    href: "/services#pharmacist-services",
+    href: "/services/pharmacist-services",
     title: "Pharmacist services",
     text: "UTI treatment, medical certificates, emergency contraception and injections, without a GP visit.",
   },
   {
-    href: "/services#medication-management",
+    href: "/services/medication-management",
     title: "Managing your medicines",
     text: "Webster-paks, scripts on file, SMS reminders when a script is due, and MedsChecks.",
   },
   {
-    href: "/services#equipment",
+    href: "/services/equipment",
     title: "Equipment hire",
     text: "Crutches, wheelchairs, breast pumps, shower and toilet chairs, plus braces and supports.",
   },
   {
-    href: "/services#diabetes",
+    href: "/services/diabetes",
     title: "Diabetes and asthma",
     text: "NDSS supplies, glucose monitors, CGM consumables, spacers and inhaler technique checks.",
   },
   {
-    href: "/services#babies",
+    href: "/services/babies",
     title: "Babies and new parents",
     text: "Baby scales, breast pumps to buy or hire, bottles and soothers.",
   },
   {
-    href: "/services#wholistic",
+    href: "/services/wholistic",
     title: "Wholistic health",
     text: "Practitioner vitamins, a gut health clinic, naturopath visits and medicinal cannabis.",
   },
@@ -209,10 +209,11 @@ export default function Home() {
                       <span className="block font-display text-xl font-bold text-ink group-hover:text-blue">{title}</span>
                       <span className="mt-1 block text-ink-soft">{text}</span>
                     </span>
-                    <ChevronRight
-                      className="size-5 shrink-0 text-blue transition-transform group-hover:translate-x-0.5"
-                      aria-hidden
-                    />
+                    <span className="hidden shrink-0 items-center gap-1 font-bold text-blue sm:inline-flex">
+                      Learn more
+                      <ChevronRight className="size-5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                    </span>
+                    <ChevronRight className="size-5 shrink-0 text-blue sm:hidden" aria-hidden />
                   </Link>
                 </li>
               ))}
