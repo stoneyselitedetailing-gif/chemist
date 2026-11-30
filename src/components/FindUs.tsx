@@ -41,23 +41,14 @@ export function FindUs({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
           </p>
         </div>
 
-        <div className="grid gap-4">
-          <iframe
-            title={`Map showing ${pharmacy.name}`}
-            src={pharmacy.mapsEmbed}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="aspect-[4/3] w-full rounded-lg border border-line bg-white sm:aspect-[16/10]"
-          />
-          <Image
-            src="/images/health-facility.jpg"
-            alt="The Cockburn Health & Community Facility from the corner of Wentworth Parade and Beeliar Drive"
-            width={1600}
-            height={1067}
-            sizes="(min-width: 1024px) 640px, 100vw"
-            className="hidden aspect-[16/7] w-full rounded-lg object-cover object-bottom sm:block"
-          />
-        </div>
+        <Image
+          src="/images/health-facility.jpg"
+          alt="The Cockburn Health & Community Facility from the corner of Wentworth Parade and Beeliar Drive"
+          width={1600}
+          height={1067}
+          sizes="(min-width: 1024px) 640px, 100vw"
+          className="aspect-[4/3] w-full rounded-lg object-cover lg:self-center"
+        />
       </Container>
     </section>
   );

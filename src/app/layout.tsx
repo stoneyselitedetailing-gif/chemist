@@ -3,6 +3,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileActionBar } from "@/components/MobileActionBar";
+import { MapBand } from "@/components/MapBand";
 import { pharmacy } from "@/content/site";
 
 const siteUrl = "https://csclinicpharmacy.com.au";
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <Header />
         <main id="main">{children}</main>
+        <MapBand />
         <Footer />
         <MobileActionBar />
       </body>
