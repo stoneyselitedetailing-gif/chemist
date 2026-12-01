@@ -79,6 +79,7 @@ export function Header() {
               alt={pharmacy.name}
               width={581}
               height={232}
+              sizes="140px"
               priority
               className="h-12 w-auto mix-blend-multiply sm:h-14"
             />

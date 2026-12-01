@@ -9,7 +9,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <span className="inline-block rounded-xl bg-white px-4 py-3">
-            <Image src="/images/logo.jpg" alt={pharmacy.name} width={581} height={232} className="h-12 w-auto" />
+            <Image src="/images/logo.jpg" alt={pharmacy.name} width={581} height={232} sizes="120px" className="h-12 w-auto" />
           </span>
           <p className="mt-3 max-w-sm">
             Family owned and run by pharmacists {pharmacy.owners}, inside the {pharmacy.building}.
