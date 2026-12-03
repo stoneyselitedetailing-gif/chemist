@@ -18,8 +18,15 @@
   --color-blue: #005792;
   --color-blue-deep: #00436f;
   --color-sky: #98d6ef;
-  --color-mist: #eef7fb;
-  --color-line: #cfe2ec;
+  --color-mist: #f6efe4; /* warm sand: alternate sections and soft panels */
+  --color-line: #e8dccb; /* warm hairline */
+  --color-cream: #fffaf3; /* page background */
+  --color-sand: #f6efe4;
+  --color-peach: #fde8cc; /* soft orange tint */
+  --color-leaf: #e6f2d6; /* soft green tint */
+  --color-ice: #e3f3fb; /* soft blue tint */
+  --color-lime-deep: #3b650c;
+  --color-amber-text: #9a5200; /* orange that passes contrast as text */ /* green that passes contrast as text */
   --color-lime: #6aab1f;
   --color-amber: #f39a1e;
   --color-amber-deep: #d97f06;
@@ -50,7 +57,7 @@ html {
 }
 
 body {
-  background: #ffffff;
+  background: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
@@ -105,6 +112,16 @@ p {
 .hero-blue {
   background-color: var(--color-blue);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M24 18h8v6h6v8h-6v6h-8v-6h-6v-8h6z' fill='%23ffffff' fill-opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* Warm, rounded "sticker" tilt for small callouts. */
+.sticker {
+  transform: rotate(-2deg);
+}
+
+/* Organic photo shape for the hero and story photos. */
+.blob {
+  border-radius: 58% 42% 52% 48% / 46% 52% 48% 54%;
 }
 
 /* Dotted tear line on the dispensing label, the one decorative device on the site. */

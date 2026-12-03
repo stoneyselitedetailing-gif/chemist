@@ -25,14 +25,16 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   const crumbLink =
-    "inline-flex min-h-11 items-center text-white underline decoration-sky decoration-2 underline-offset-4 hover:decoration-white";
+    "inline-flex min-h-11 items-center text-blue underline decoration-amber decoration-2 underline-offset-4 hover:decoration-blue";
   return (
-    <div className="hero-blue relative overflow-hidden text-white">
-      <BrandCross className="top-1/2 right-16 hidden size-56 -translate-y-1/2 bg-white/10 lg:block lg:right-28" />
-      <BrandCross className="top-1/2 right-[8.625rem] hidden size-[4.75rem] -translate-y-1/2 bg-sky lg:block lg:right-[11.625rem]" />
+    <div className="relative overflow-hidden bg-sand">
+      <div aria-hidden className="absolute -top-20 -right-16 hidden size-80 rounded-full bg-peach lg:block" />
+      <div aria-hidden className="absolute right-60 -bottom-24 hidden size-56 rounded-full bg-ice lg:block" />
+      <BrandCross className="top-1/2 right-28 hidden size-40 -translate-y-1/2 bg-blue lg:block" />
+      <BrandCross className="top-1/2 right-[9.33rem] hidden size-[3.4rem] -translate-y-1/2 bg-sky lg:block" />
       <Container className="relative py-12 sm:py-20 lg:pr-80">
         <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-x-1.5 text-sm text-white/80">
+          <ol className="flex flex-wrap items-center gap-x-1.5 text-sm text-ink-soft">
             {[{ href: "/", label: "Home" }, ...parents].map((c) => (
               <li key={c.href} className="flex items-center gap-1.5">
                 <Link href={c.href} className={crumbLink}>
@@ -41,13 +43,13 @@ export function PageHeader({
                 <ChevronRight className="size-3.5" aria-hidden />
               </li>
             ))}
-            <li aria-current="page" className="font-bold text-white">
+            <li aria-current="page" className="font-bold text-ink">
               {title}
             </li>
           </ol>
         </nav>
         <h1 className="mt-4 max-w-3xl text-[2.6rem] font-bold sm:text-6xl">{title}</h1>
-        {intro && <p className="mt-5 max-w-2xl text-lg text-white/85 sm:text-xl">{intro}</p>}
+        {intro && <p className="mt-5 max-w-2xl text-lg text-ink-soft sm:text-xl">{intro}</p>}
         {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
       </Container>
     </div>

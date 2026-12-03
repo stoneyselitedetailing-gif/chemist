@@ -44,7 +44,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   return (
     <>
       <PageHeader title={group.title} intro={detail.summary} parents={[{ href: "/services", label: "Services" }]}>
-        <CallButton variant="light" />
+        <CallButton />
       </PageHeader>
 
       <Container className="grid gap-14 py-12 sm:py-16 lg:grid-cols-[1fr_20rem]">

@@ -71,7 +71,7 @@ export function Header() {
         Skip to content
       </a>
       <TopBar />
-      <header className="sticky top-0 z-40 border-b border-line bg-white">
+      <header className="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3 sm:px-6">
           <Link href="/" className="shrink-0" aria-label={`${pharmacy.name} home`}>
             <Image
@@ -131,7 +131,7 @@ export function Header() {
         </div>
 
         {open && (
-          <nav id="mobile-nav" aria-label="Main" className="border-t border-line bg-white lg:hidden">
+          <nav id="mobile-nav" aria-label="Main" className="border-t border-line bg-cream lg:hidden">
             <ul className="mx-auto max-w-6xl px-4 py-2 sm:px-6">
               {[{ href: "/", label: "Home" }, ...nav].map((item) => (
                 <li key={item.href}>

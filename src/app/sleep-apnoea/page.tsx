@@ -15,7 +15,7 @@ export default function SleepPage() {
         title="Sleep apnoea and CPAP care"
         intro="We help you find out whether you have sleep apnoea, choose the right treatment and get the most from your CPAP machine."
       >
-        <CallButton variant="light" />
+        <CallButton />
       </PageHeader>
 
       <section className="bg-ink text-white">

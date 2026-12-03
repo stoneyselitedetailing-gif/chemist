@@ -49,7 +49,7 @@ export default function ServicesPage() {
         title="Services"
         intro="Everything we offer, grouped by what you need. Not sure if we can help? Call us and ask."
       >
-        <CallButton variant="light" />
+        <CallButton />
       </PageHeader>
 
       <Container className="pt-10 sm:pt-12">
