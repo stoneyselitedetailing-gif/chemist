@@ -78,7 +78,7 @@ export function FaqBrowser() {
 
       <div className="space-y-12">
         {groups.length === 0 && (
-          <div className="rounded-2xl border border-line bg-mist p-8">
+          <div className="rounded-[2rem] bg-peach p-8">
             <h2 className="text-2xl font-bold">No questions match “{query.trim()}”</h2>
             <p className="mt-2 text-lg">
               Try a different word, or call us on{" "}
@@ -103,7 +103,7 @@ export function FaqBrowser() {
             <h2 id={`${g.id}-h`} className="text-3xl font-bold">
               {g.title}
             </h2>
-            <div className="mt-5 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
+            <div className="mt-5 divide-y divide-line overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-line">
               {g.faqs.map((f) => (
                 <details key={f.q} className="group" open={searching || undefined}>
                   <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-lg font-bold transition-colors hover:bg-mist/60 [&::-webkit-details-marker]:hidden">

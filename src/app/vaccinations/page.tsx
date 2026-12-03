@@ -89,11 +89,11 @@ export default function VaccinationsPage() {
         </div>
 
         <aside className="space-y-8 lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-2xl bg-mist p-6">
+          <div className="rounded-[2rem] bg-peach p-7">
             <h2 className="text-2xl font-bold">What to bring</h2>
             <CrossList items={vaccinations.bring} className="mt-4" />
           </div>
-          <div className="rounded-2xl border border-line p-6">
+          <div className="rounded-[2rem] bg-ice p-7">
             <h2 className="text-2xl font-bold">On the day</h2>
             <CrossList items={vaccinations.notes} className="mt-4" />
           </div>

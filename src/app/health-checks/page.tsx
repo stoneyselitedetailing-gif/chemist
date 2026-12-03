@@ -20,12 +20,12 @@ export default function HealthChecksPage() {
       />
 
       <Container className="py-12 sm:py-16">
-        <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {healthChecks.map((c, i) => {
             const Icon = checkIcons[i] ?? Stethoscope;
             return (
-              <li key={c.title} className="flex flex-col bg-white p-7">
-                <span className="grid size-12 place-items-center rounded-xl bg-mist text-blue">
+              <li key={c.title} className={`flex flex-col rounded-[1.75rem] p-7 ${["bg-peach", "bg-ice", "bg-leaf"][i % 3]}`}>
+                <span className="grid size-12 place-items-center rounded-xl bg-white text-blue">
                   <Icon className="size-6" aria-hidden />
                 </span>
                 <h2 className="mt-5 text-2xl font-bold">{c.title}</h2>
@@ -38,7 +38,7 @@ export default function HealthChecksPage() {
           })}
         </ul>
 
-        <div className="mt-16 rounded-2xl bg-mist p-7 sm:p-9">
+        <div className="mt-16 rounded-[2rem] bg-sand p-7 sm:p-9">
           <h2 className="text-2xl font-bold">Look something up</h2>
           <p className="mt-2 text-ink-soft">Reliable information from Healthdirect, the government’s health service.</p>
           <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3">

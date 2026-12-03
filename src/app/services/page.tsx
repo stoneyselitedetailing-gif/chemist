@@ -98,7 +98,7 @@ export default function ServicesPage() {
 
         <div className="space-y-6">
           {serviceGroups.map((g) => (
-            <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`} className="scroll-mt-28 rounded-2xl border border-line p-6 sm:p-8">
+            <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`} className="scroll-mt-28 rounded-[2rem] bg-white p-6 ring-1 ring-line sm:p-9">
               <div className="flex items-center gap-4">
                 <GroupIcon id={g.id} />
                 <h2 id={`${g.id}-h`} className="text-3xl font-bold">

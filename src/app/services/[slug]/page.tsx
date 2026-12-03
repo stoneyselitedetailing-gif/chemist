@@ -9,6 +9,9 @@ import { pharmacy, serviceGroups } from "@/content/site";
 // Static export: one page per service group, nothing generated on request.
 export const dynamicParams = false;
 
+const tints = ["bg-peach", "bg-ice", "bg-leaf", "bg-sand"];
+
+
 export function generateStaticParams() {
   return serviceDetails.map((d) => ({ slug: d.id }));
 }
@@ -53,11 +56,11 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             <h2 id="explain" className="text-3xl font-bold">
               How we can help
             </h2>
-            <dl className="mt-6 divide-y divide-line overflow-hidden rounded-2xl border border-line">
-              {detail.explainers.map((e) => (
-                <div key={e.title} className="p-6 sm:p-7">
+            <dl className="mt-6 grid gap-4 sm:grid-cols-2">
+              {detail.explainers.map((e, i) => (
+                <div key={e.title} className={`rounded-[1.75rem] p-6 sm:p-7 ${tints[i % tints.length]}`}>
                   <dt className="font-display text-xl font-bold">{e.title}</dt>
-                  <dd className="mt-2 max-w-prose text-lg text-ink-soft">{e.text}</dd>
+                  <dd className="mt-2 text-lg text-ink-soft">{e.text}</dd>
                 </div>
               ))}
             </dl>
@@ -98,7 +101,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               <h2 id="faqs" className="text-3xl font-bold">
                 Common questions
               </h2>
-              <div className="mt-6 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
+              <div className="mt-6 divide-y divide-line overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-line">
                 {faqs.map((f) => (
                   <details key={f.q} className="group">
                     <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-lg font-bold transition-colors hover:bg-mist/60 [&::-webkit-details-marker]:hidden">
@@ -122,7 +125,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         </div>
 
         <aside className="space-y-8 lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-2xl bg-ink p-6 text-white">
+          <div className="rounded-[2rem] bg-ink p-7 text-white">
             <h2 className="text-2xl font-bold">Ask a pharmacist</h2>
             <p className="mt-2 text-white/75">
               Not sure if we can help? Call us or drop in. We’re open until 8pm on weekdays.
