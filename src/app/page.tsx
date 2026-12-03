@@ -1,13 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  Accessibility,
   ArrowRight,
-  ChevronRight,
+  Baby,
+  Banknote,
   Car,
   Check,
+  ChevronRight,
   Clock,
+  Droplet,
+  Leaf,
   Moon,
+  Package,
+  PackageSearch,
+  Pill,
   Quote,
+  Smartphone,
+  Stethoscope,
   Syringe,
   Users,
   type LucideIcon,
@@ -16,13 +26,45 @@ import { DispensingLabel } from "@/components/DispensingLabel";
 import { FindUs } from "@/components/FindUs";
 import { GoogleRatingBadge, GoogleSource, RatingStars } from "@/components/GoogleRating";
 import { BookButton, BrandCross, CallButton, Container, SectionHeading, TextLink } from "@/components/ui";
-import { convenience, testimonials } from "@/content/site";
+import { convenience, googleRating, testimonials } from "@/content/site";
 
-const proof: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: Clock, title: "Open until 8pm", text: "Monday to Friday, and Saturday 9am to 5pm" },
-  { icon: Users, title: "35 years’ experience", text: "Shared by pharmacists Nick and Steph Ng" },
-  { icon: Moon, title: "Sleep tests, no referral", text: "A specialist’s report in about 5 days" },
-  { icon: Car, title: "Underground parking", text: "Inside the Cockburn Health & Community Facility" },
+// Icon colours come from the three colours in the pharmacy's logo.
+const tone = {
+  blue: "bg-blue text-white",
+  green: "bg-lime text-white",
+  amber: "bg-amber text-ink",
+  sky: "bg-sky text-ink",
+} as const;
+type Tone = keyof typeof tone;
+
+const proof: { icon: LucideIcon; tone: Tone; title: string; text: string }[] = [
+  { icon: Clock, tone: "green", title: "Open until 8pm", text: "Monday to Friday, and Saturday 9am to 5pm" },
+  { icon: Users, tone: "blue", title: "35 years’ experience", text: "Shared by pharmacists Nick and Steph Ng" },
+  { icon: Moon, tone: "amber", title: "Sleep tests, no referral", text: "A specialist’s report in about 5 days" },
+  { icon: Car, tone: "sky", title: "Underground parking", text: "Inside the Cockburn Health & Community Facility" },
+];
+
+const serviceIcons: Record<string, [LucideIcon, Tone]> = {
+  "/services/pharmacist-services": [Stethoscope, "blue"],
+  "/services/medication-management": [Pill, "green"],
+  "/services/equipment": [Accessibility, "amber"],
+  "/services/diabetes": [Droplet, "sky"],
+  "/services/babies": [Baby, "amber"],
+  "/services/wholistic": [Leaf, "green"],
+};
+
+const counterIcons: [LucideIcon, Tone][] = [
+  [Package, "blue"],
+  [Banknote, "green"],
+  [PackageSearch, "amber"],
+  [Smartphone, "sky"],
+];
+
+const gallery = [
+  { src: "/images/shopfront.jpg", w: 2048, h: 1360, alt: "The pharmacy’s glass doors with Cockburn Super Clinic Pharmacy on the window", cls: "col-span-2 row-span-2" },
+  { src: "/images/store-floor-wide.jpg", w: 2048, h: 1360, alt: "The shop floor, with the Health Advice and Prescriptions counters", cls: "col-span-2" },
+  { src: "/images/team-three-staff.jpg", w: 1600, h: 1200, alt: "Nick and Steph with a member of the team at the Health Advice counter", cls: "" },
+  { src: "/images/entrance.webp", w: 1400, h: 1050, alt: "Health aids and everyday products near the entrance", cls: "" },
 ];
 
 const moreServices: { href: string; title: string; text: string }[] = [
@@ -77,19 +119,24 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <Container className="relative grid items-center gap-10 pt-10 pb-12 sm:pt-14 lg:grid-cols-[1fr_1.12fr] lg:gap-16 lg:pt-16 lg:pb-20">
+      {/* Hero: brand blue */}
+      <section className="hero-blue relative overflow-hidden text-white">
+        <BrandCross className="-top-24 -right-24 hidden size-[30rem] bg-white/[0.06] lg:block" />
+        <Container className="relative grid items-center gap-10 pt-10 pb-28 sm:pt-14 lg:grid-cols-[1fr_1.12fr] lg:gap-16 lg:pt-16 lg:pb-32">
           <div>
-            <h1 className="text-[2.75rem] leading-[1.1] font-bold sm:text-6xl lg:text-[4.25rem]">
-              Your family pharmacy at the Cockburn Super Clinic
+            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-bold text-white ring-1 ring-white/25">
+              <span aria-hidden className="size-2 rounded-full bg-lime" />
+              Family owned in Success since 2003
+            </p>
+            <h1 className="mt-5 text-[2.75rem] leading-[1.1] font-bold sm:text-6xl lg:text-[4.25rem]">
+              Your family pharmacy at the <span className="text-sky">Cockburn Super Clinic</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-ink-soft sm:text-xl">
+            <p className="mt-6 max-w-xl text-lg text-white/85 sm:text-xl">
               Scripts, vaccinations, sleep apnoea testing and straight answers from Nick and Steph Ng, brothers
-              and second-generation pharmacists in Success.
+              and second-generation pharmacists.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <CallButton className="w-full sm:w-auto" />
+              <CallButton variant="light" className="w-full sm:w-auto" />
               <BookButton className="w-full sm:w-auto" />
             </div>
           </div>
@@ -103,25 +150,25 @@ export default function Home() {
                 height={1546}
                 priority
                 sizes="(min-width: 1024px) 620px, 100vw"
-                className="w-full rounded-2xl object-cover shadow-raised ring-1 ring-line"
+                className="w-full rounded-2xl object-cover ring-[6px] ring-white/15"
               />
             </div>
-            <DispensingLabel className="hero-label relative lg:-mt-8 lg:ml-6 lg:w-[26rem]" />
+            <DispensingLabel className="hero-label relative text-ink lg:-mt-8 lg:ml-6 lg:w-[26rem]" />
           </div>
         </Container>
       </section>
 
-      {/* Proof */}
-      <section aria-label="Why locals choose us">
+      {/* Key facts, overlapping the bottom of the hero */}
+      <section aria-label="Why locals choose us" className="relative -mt-16">
         <Container>
-          <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {proof.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex gap-4 bg-white p-5 lg:flex-col lg:gap-4 lg:p-6">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-mist text-blue">
-                  <Icon className="size-5" aria-hidden />
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {proof.map(({ icon: Icon, tone: t, title, text }) => (
+              <li key={title} className="flex gap-4 rounded-2xl bg-white p-5 shadow-raised ring-1 ring-line lg:flex-col lg:p-6">
+                <span className={`grid size-12 shrink-0 place-items-center rounded-full ${tone[t]}`}>
+                  <Icon className="size-6" aria-hidden />
                 </span>
                 <div>
-                  <p className="font-display text-[1.0625rem] leading-tight font-bold">{title}</p>
+                  <p className="font-display text-lg leading-tight font-bold">{title}</p>
                   <p className="mt-1 text-[0.9375rem] leading-normal text-ink-soft">{text}</p>
                 </div>
               </li>
@@ -199,12 +246,17 @@ export default function Home() {
               intro="From a script reminder to a wheelchair for the weekend, ask us first."
             />
             <ul className="mt-8 overflow-hidden rounded-2xl border border-line bg-white">
-              {moreServices.map(({ href, title, text }) => (
+              {moreServices.map(({ href, title, text }) => {
+                const [Icon, t] = serviceIcons[href];
+                return (
                 <li key={href} className="border-b border-line last:border-b-0">
                   <Link
                     href={href}
-                    className="group flex items-center gap-6 px-6 py-5 transition-colors hover:bg-[#fbfdfe] focus-visible:relative active:bg-mist"
+                    className="group flex items-center gap-5 px-5 py-5 sm:px-6 transition-colors hover:bg-[#fbfdfe] focus-visible:relative active:bg-mist"
                   >
+                    <span className={`grid size-12 shrink-0 place-items-center rounded-xl ${tone[t]}`}>
+                      <Icon className="size-6" aria-hidden />
+                    </span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-display text-xl font-bold text-ink group-hover:text-blue">{title}</span>
                       <span className="mt-1 block text-ink-soft">{text}</span>
@@ -216,7 +268,8 @@ export default function Home() {
                     <ChevronRight className="size-5 shrink-0 text-blue sm:hidden" aria-hidden />
                   </Link>
                 </li>
-              ))}
+                );
+              })}
             </ul>
             <div className="mt-6">
               <TextLink href="/services">See every service</TextLink>
@@ -225,18 +278,79 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Convenience: a plain list, not another card grid */}
+      {/* Convenience */}
       <section aria-labelledby="counter" className="py-20 sm:py-24">
         <Container>
           <SectionHeading id="counter" title="Also at the counter" />
-          <dl className="mt-8 grid gap-x-12 sm:grid-cols-2">
-            {convenience.map((c) => (
-              <div key={c.title} className="border-t border-line py-5">
-                <dt className="font-display text-xl font-bold">{c.title}</dt>
-                <dd className="mt-1.5 max-w-prose text-ink-soft">{c.text}</dd>
+          <ul className="mt-8 grid gap-x-12 gap-y-2 sm:grid-cols-2">
+            {convenience.map((c, i) => {
+              const [Icon, t] = counterIcons[i];
+              return (
+                <li key={c.title} className="flex gap-4 border-t border-line py-5">
+                  <span className={`grid size-11 shrink-0 place-items-center rounded-full ${tone[t]}`}>
+                    <Icon className="size-5" aria-hidden />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-xl font-bold">{c.title}</h3>
+                    <p className="mt-1.5 max-w-prose text-ink-soft">{c.text}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </Container>
+      </section>
+
+      {/* Stats band */}
+      <section aria-label="Cockburn Super Clinic Pharmacy in numbers" className="bg-ink text-white">
+        <Container className="py-14">
+          <dl className="grid grid-cols-2 gap-8 lg:grid-cols-4 [&>div]:flex [&>div]:flex-col-reverse">
+            <div>
+              <dt className="mt-1 text-white/75">Serving Cockburn since</dt>
+              <dd className="font-display text-5xl font-bold text-sky">2003</dd>
+            </div>
+            <div>
+              <dt className="mt-1 text-white/75">Years of pharmacy experience</dt>
+              <dd className="font-display text-5xl font-bold text-lime">35</dd>
+            </div>
+            <div>
+              <dt className="mt-1 text-white/75">Generation of pharmacists</dt>
+              <dd className="font-display text-5xl font-bold text-amber">2nd</dd>
+            </div>
+            <div>
+              <dt className="mt-1 text-white/75">Google rating, from {googleRating.count} reviews</dt>
+              <dd className="font-display text-5xl font-bold text-white">
+                {googleRating.score}
+                <span className="ml-1 text-3xl text-[#FBBC05]" aria-hidden>★</span>
+              </dd>
+            </div>
+          </dl>
+        </Container>
+      </section>
+
+      {/* Gallery */}
+      <section aria-labelledby="inside" className="py-20 sm:py-24">
+        <Container>
+          <SectionHeading
+            id="inside"
+            title="Inside the pharmacy"
+            intro="Bright, modern and easy to get around, on the ground floor of the Cockburn Health & Community Facility."
+            action={<TextLink href="/contact">Get directions</TextLink>}
+          />
+          <div className="mt-10 grid auto-rows-[9rem] grid-cols-2 gap-3 sm:auto-rows-[12rem] sm:gap-4 lg:auto-rows-[14rem] lg:grid-cols-4">
+            {gallery.map((g) => (
+              <div key={g.src} className={`overflow-hidden rounded-2xl bg-mist ${g.cls}`}>
+                <Image
+                  src={g.src}
+                  alt={g.alt}
+                  width={g.w}
+                  height={g.h}
+                  sizes="(min-width: 1024px) 560px, 100vw"
+                  className="size-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                />
               </div>
             ))}
-          </dl>
+          </div>
         </Container>
       </section>
 
@@ -272,20 +386,6 @@ export default function Home() {
               Customers say they remember names, take time to explain medicines and track down stock other
               pharmacies don’t carry.
             </p>
-            <dl className="mt-8 grid grid-cols-3 gap-4 border-y border-line py-6 [&>div]:flex [&>div]:flex-col-reverse [&>div]:justify-end">
-              <div>
-                <dt className="text-sm text-ink-soft">Serving Cockburn since</dt>
-                <dd className="font-display text-3xl font-bold text-blue">2003</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-ink-soft">Years of experience</dt>
-                <dd className="font-display text-3xl font-bold text-blue">35</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-ink-soft">Generation of pharmacists</dt>
-                <dd className="font-display text-3xl font-bold text-blue">2nd</dd>
-              </div>
-            </dl>
             <div className="mt-8">
               <TextLink href="/about">Meet Nick and Steph</TextLink>
             </div>

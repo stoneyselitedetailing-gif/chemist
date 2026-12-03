@@ -100,6 +100,13 @@ p {
   white-space: nowrap;
 }
 
+/* Brand-blue band used by the home hero and inner page headers, with a
+   faint repeating cross pattern taken from the logo. */
+.hero-blue {
+  background-color: var(--color-blue);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M24 18h8v6h6v8h-6v6h-8v-6h-6v-8h6z' fill='%23ffffff' fill-opacity='0.05'/%3E%3C/svg%3E");
+}
+
 /* Dotted tear line on the dispensing label, the one decorative device on the site. */
 .perforation {
   background-image: radial-gradient(circle, var(--color-line) 1.5px, transparent 2px);

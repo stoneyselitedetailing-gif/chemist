@@ -25,14 +25,14 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   const crumbLink =
-    "inline-flex min-h-11 items-center text-blue underline decoration-sky decoration-2 underline-offset-4 hover:decoration-blue";
+    "inline-flex min-h-11 items-center text-white underline decoration-sky decoration-2 underline-offset-4 hover:decoration-white";
   return (
-    <div className="relative overflow-hidden border-b border-line bg-mist">
-      <BrandCross className="top-1/2 right-16 hidden size-56 -translate-y-1/2 bg-sky/45 lg:block lg:right-28" />
-      <BrandCross className="top-1/2 right-[8.625rem] hidden size-[4.75rem] -translate-y-1/2 bg-white lg:block lg:right-[11.625rem]" />
+    <div className="hero-blue relative overflow-hidden text-white">
+      <BrandCross className="top-1/2 right-16 hidden size-56 -translate-y-1/2 bg-white/10 lg:block lg:right-28" />
+      <BrandCross className="top-1/2 right-[8.625rem] hidden size-[4.75rem] -translate-y-1/2 bg-sky lg:block lg:right-[11.625rem]" />
       <Container className="relative py-12 sm:py-20 lg:pr-80">
         <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-x-1.5 text-sm text-ink-soft">
+          <ol className="flex flex-wrap items-center gap-x-1.5 text-sm text-white/80">
             {[{ href: "/", label: "Home" }, ...parents].map((c) => (
               <li key={c.href} className="flex items-center gap-1.5">
                 <Link href={c.href} className={crumbLink}>
@@ -41,13 +41,13 @@ export function PageHeader({
                 <ChevronRight className="size-3.5" aria-hidden />
               </li>
             ))}
-            <li aria-current="page" className="font-bold text-ink">
+            <li aria-current="page" className="font-bold text-white">
               {title}
             </li>
           </ol>
         </nav>
         <h1 className="mt-4 max-w-3xl text-[2.6rem] font-bold sm:text-6xl">{title}</h1>
-        {intro && <p className="mt-5 max-w-2xl text-lg text-ink-soft sm:text-xl">{intro}</p>}
+        {intro && <p className="mt-5 max-w-2xl text-lg text-white/85 sm:text-xl">{intro}</p>}
         {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
       </Container>
     </div>
@@ -88,13 +88,14 @@ export function CallButton({
   variant = "solid",
   className = "",
 }: {
-  variant?: "solid" | "outline" | "light";
+  variant?: "solid" | "outline" | "light" | "ghost";
   className?: string;
 }) {
   const styles = {
     solid: "bg-blue text-white hover:bg-blue-deep",
     outline: "border-2 border-blue text-blue hover:bg-blue hover:text-white",
     light: "bg-white text-blue hover:bg-mist",
+    ghost: "border-2 border-white text-white hover:bg-white hover:text-blue",
   }[variant];
   return (
     <a href={pharmacy.phoneHref} className={`${btn} ${styles} ${className}`}>

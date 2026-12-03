@@ -16,7 +16,7 @@ export default function VaccinationsPage() {
         intro="Our pharmacists can vaccinate anyone aged 5 and over. Book online, or walk in and we’ll fit you in when we can."
       >
         <BookButton />
-        <CallButton variant="outline" />
+        <CallButton variant="ghost" />
       </PageHeader>
 
       <Container className="grid gap-14 py-12 sm:py-16 lg:grid-cols-[1.4fr_1fr]">
