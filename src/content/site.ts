@@ -166,9 +166,11 @@ export const serviceGroups: ServiceGroup[] = [
     id: "wholistic",
     title: "Wholistic health",
     intro:
-      "Practitioner-only vitamins and referrals to practitioners who take a whole-person approach.",
+      "Practitioner-only vitamins, medicinal cannabis and referrals to practitioners who take a whole-person approach.",
     items: [
       "Practitioner vitamins: BioCeuticals, Designs for Health and Herbs of Gold",
+      "Medicinal cannabis, with access to all the major approved suppliers in Australia",
+      "Referrals to GPs at Holistica Health for chronic pain, anxiety and sleep",
       "Gut health clinic",
       "Naturopath appointments with The Wellness Avenue",
     ],
@@ -182,6 +184,7 @@ export const serviceGroups: ServiceGroup[] = [
       "Advice on nicotine replacement therapy, such as patches, gum and lozenges",
       "Tips for handling cravings and withdrawal",
       "Help to find out about prescription options from your GP",
+      "Prescription nicotine vapes: prefilled pods, refillable pods, liquids and compatible devices",
     ],
   },
 ];
