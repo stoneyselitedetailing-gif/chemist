@@ -20,8 +20,8 @@ export default function AboutPage() {
           <Image
             src="/images/nick-steph-and-mum.webp"
             alt="Nick and Steph Ng with their mother at the dispensary counter"
-            width={1600}
-            height={1101}
+            width={2400}
+            height={1651}
             sizes="(min-width: 1024px) 600px, 100vw"
             className="w-full rounded-2xl"
           />
@@ -49,14 +49,15 @@ export default function AboutPage() {
       </Container>
 
       <Container className="pb-16 sm:pb-20">
-        <figure>
+        {/* Kept to the photo's own size: it's a 1600px Facebook image, so wider would look soft. */}
+        <figure className="mx-auto max-w-3xl">
           <Image
             src="/images/team-three-staff.jpg"
             alt="Nick and Steph with a member of the pharmacy team at the Health Advice counter"
             width={1600}
             height={1200}
-            sizes="(min-width: 1024px) 1000px, 100vw"
-            className="aspect-[16/9] w-full rounded-2xl object-cover object-top"
+            sizes="(min-width: 800px) 768px, 100vw"
+            className="aspect-[4/3] w-full rounded-[2rem] object-cover"
           />
           <figcaption className="mt-3 text-ink-soft">
             Our team at the Health Advice counter. Ask any of us, we’re happy to help.

@@ -27,7 +27,7 @@ for (const file of await readdir(srcDir)) {
   const input = path.join(srcDir, file);
   const name = file.replace(/\.[^.]+$/, "");
   // The logo is text, so it needs a higher quality than the photos.
-  const quality = name === "logo" ? 90 : 72;
+  const quality = name === "logo" ? 90 : 82;
   for (const w of widths) {
     const out = path.join(outDir, `${name}-${w}.webp`);
     if (await exists(out)) continue;

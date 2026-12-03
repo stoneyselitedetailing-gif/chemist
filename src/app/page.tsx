@@ -96,7 +96,7 @@ const polaroids = [
   { src: "/images/shopfront.jpg", w: 2048, h: 1360, alt: "The pharmacy’s glass doors with Cockburn Super Clinic Pharmacy on the window", caption: "Front entrance", tilt: "-rotate-2" },
   { src: "/images/team-three-staff.jpg", w: 1600, h: 1200, alt: "Nick and Steph with a member of the team at the Health Advice counter", caption: "The team", tilt: "rotate-1" },
   { src: "/images/store-floor-wide.jpg", w: 2048, h: 1360, alt: "The bright shop floor with the Health Advice and Prescriptions counters", caption: "Inside the pharmacy", tilt: "-rotate-1" },
-  { src: "/images/pharmacy-floor.webp", w: 1600, h: 1200, alt: "Shelves of health aids, first aid and everyday products", caption: "Health aids", tilt: "rotate-2" },
+  { src: "/images/pharmacy-floor.webp", w: 2400, h: 1800, alt: "Shelves of health aids, first aid and everyday products", caption: "Health aids", tilt: "rotate-2" },
 ];
 
 export default function Home() {
@@ -193,12 +193,12 @@ export default function Home() {
             <div aria-hidden className="absolute -top-5 -right-5 size-28 rounded-full bg-amber/80" />
             <div aria-hidden className="absolute -bottom-6 -left-6 size-20 rounded-full bg-lime/70" />
             <Image
-              src="/images/nick-steph-and-mum.webp"
+              src="/images/nick-steph-and-mum-square.webp"
               alt="Nick and Steph Ng with their mother at the dispensary counter"
-              width={1600}
-              height={1101}
+              width={1800}
+              height={1800}
               sizes="(min-width: 1024px) 450px, 100vw"
-              className="relative aspect-[4/5] w-full rounded-t-full rounded-b-[2.5rem] object-cover object-[45%_center] ring-8 ring-cream"
+              className="relative aspect-square w-full rounded-t-full rounded-b-[2.5rem] object-cover ring-8 ring-cream"
             />
           </div>
           <div>
