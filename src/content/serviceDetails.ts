@@ -304,11 +304,19 @@ export const serviceDetails: ServiceDetail[] = [
   {
     id: "wholistic",
     summary:
-      "Practitioner-only vitamins and referrals to practitioners who take a whole-person approach to health.",
+      "Practitioner-only vitamins, medicinal cannabis and referrals to practitioners who take a whole-person approach to health.",
     explainers: [
       {
         title: "Practitioner vitamins",
         text: "Ranges from BioCeuticals, Designs for Health and Herbs of Gold, which are usually only sold through health practitioners.",
+      },
+      {
+        title: "Medicinal cannabis",
+        text: "A doctor may prescribe medicinal cannabis for conditions such as chronic pain (including cancer pain), arthritis, back pain, nerve pain, fibromyalgia, anxiety and insomnia. We have access to all the major approved suppliers in Australia.",
+      },
+      {
+        title: "Holistica Health",
+        text: "We can connect you with a GP at Holistica Health who takes a whole-person approach to chronic pain, anxiety, sleep problems and quitting smoking.",
       },
       {
         title: "Gut health clinic",
@@ -322,8 +330,13 @@ export const serviceDetails: ServiceDetail[] = [
     tips: [
       "Tell us about any vitamins, herbs or supplements you take. Some can interact with prescription medicines.",
       "Practitioner vitamins can be stronger than supermarket ranges, so ask us about the right product and dose.",
+      "Medicinal cannabis needs a prescription. Don’t drive or operate machinery until you know how it affects you.",
     ],
     related: [{ href: "/services/quit-smoking", label: "Get help to quit smoking" }],
+    contacts: [
+      { name: "Holistica Health", detail: "GPs who take a whole-person approach", href: "https://holistica.au/" },
+      { name: "NPS MedicineWise: medicinal cannabis explained", detail: "What it is and how it’s prescribed", href: "https://www.nps.org.au/consumers/medicinal-cannabis-explained" },
+    ],
   },
   {
     id: "quit-smoking",
@@ -341,6 +354,10 @@ export const serviceDetails: ServiceDetail[] = [
       {
         title: "Prescription options",
         text: "Some quit-smoking medicines need a prescription. Your GP can talk you through them.",
+      },
+      {
+        title: "Prescription nicotine vapes",
+        text: "In Western Australia you need a valid prescription for nicotine vapes to help you quit. We stock prefilled pods, refillable pods, liquids and compatible devices, and recommend TGO 110 compliant products. Quitting both smoking and vaping completely is the safest choice, and using both at once should be avoided.",
       },
       {
         title: "Quitline",
@@ -361,6 +378,8 @@ export const serviceDetails: ServiceDetail[] = [
     contacts: [
       { name: "Quitline", detail: "Free, confidential support to quit smoking", phone: "13 7848", href: "https://www.quit.org.au/" },
       { name: "healthdirect: quitting smoking", detail: "Tips, support and what to expect", href: "https://www.healthdirect.gov.au/quitting-smoking" },
+      { name: "Holistica Health", detail: "GPs who take a whole-person approach to quitting", href: "https://holistica.au/" },
+      { name: "TGA: vapes information", detail: "Rules for nicotine vapes for patients", href: "https://www.tga.gov.au/products/unapproved-therapeutic-goods/therapeutic-vaping-goods/vaping-hub/vapes-information-individuals-and-patients" },
     ],
   },
 ];
