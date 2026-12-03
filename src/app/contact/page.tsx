@@ -56,7 +56,7 @@ export default function ContactPage() {
             alt="The pharmacy's glass doors with Cockburn Super Clinic Pharmacy on the window"
             width={2048}
             height={1360}
-            sizes="(min-width: 1280px) 1200px, 100vw"
+            sizes="(min-width: 1280px) 1200px, calc(100vw - 2rem)"
             className="aspect-[21/9] w-full rounded-2xl object-cover"
           />
           <figcaption className="mt-3 text-ink-soft">

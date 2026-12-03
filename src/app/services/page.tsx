@@ -58,7 +58,7 @@ export default function ServicesPage() {
           alt="Inside Cockburn Super Clinic Pharmacy: health advice, prescriptions and everyday health products"
           width={2048}
           height={1360}
-          sizes="(min-width: 1280px) 1200px, 100vw"
+          sizes="(min-width: 1280px) 1200px, calc(100vw - 2rem)"
           className="aspect-[21/9] w-full rounded-2xl object-cover"
         />
       </Container>

@@ -7,6 +7,8 @@ import widths from "./src/lib/image-widths.json";
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
+  // Put the CSS in the page itself so it doesn't block the first paint.
+  experimental: { inlineCss: true },
   images: {
     loader: "custom",
     loaderFile: "./src/lib/image-loader.ts",

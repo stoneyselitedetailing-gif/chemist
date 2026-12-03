@@ -144,7 +144,7 @@ export default function Home() {
                 width={2048}
                 height={1546}
                 priority
-                sizes="(min-width: 1024px) 600px, 100vw"
+                sizes="(min-width: 1024px) 600px, calc(100vw - 3rem)"
                 className="aspect-[4/3] w-full object-cover"
               />
             </div>
@@ -197,7 +197,7 @@ export default function Home() {
               alt="Nick and Steph Ng with their mother at the dispensary counter"
               width={1800}
               height={1800}
-              sizes="(min-width: 1024px) 450px, 100vw"
+              sizes="(min-width: 1024px) 448px, min(448px, calc(100vw - 2rem))"
               className="relative aspect-square w-full rounded-t-full rounded-b-[2.5rem] object-cover ring-8 ring-cream"
             />
           </div>
@@ -331,7 +331,7 @@ export default function Home() {
                   alt={p.alt}
                   width={p.w}
                   height={p.h}
-                  sizes="(min-width: 1024px) 270px, 50vw"
+                  sizes="(min-width: 1024px) 270px, calc(50vw - 2.5rem)"
                   className="aspect-square w-full rounded object-cover"
                 />
                 <p className="mt-2.5 truncate text-center font-display font-bold text-ink-soft sm:mt-3">{p.caption}</p>

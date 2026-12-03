@@ -47,7 +47,7 @@ export function FindUs({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
           alt="The Cockburn Health & Community Facility from the corner of Wentworth Parade and Beeliar Drive"
           width={1600}
           height={1067}
-          sizes="(min-width: 1024px) 640px, 100vw"
+          sizes="(min-width: 1024px) 640px, calc(100vw - 2rem)"
           className="aspect-[4/3] w-full rounded-2xl object-cover lg:self-center"
         />
       </Container>
