@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { DispensingLabel } from "@/components/DispensingLabel";
 import { FindUs } from "@/components/FindUs";
-import { GoogleRatingBadge, GoogleSource, RatingStars } from "@/components/GoogleRating";
+import { GoogleG, GoogleRatingBadge, GoogleSource, RatingStars } from "@/components/GoogleRating";
 import { BrandCross, BookButton, CallButton, Container, TextLink } from "@/components/ui";
 import { googleRating, testimonials } from "@/content/site";
 
@@ -214,7 +214,7 @@ export default function Home() {
               pharmacy experience. We own the pharmacy and work in it ourselves, and customers tell us
               they like that we remember their names.
             </p>
-            <dl className="mt-10 grid grid-cols-3 gap-3 [&>div]:flex [&>div]:flex-col-reverse">
+            <dl className="mt-10 grid grid-cols-3 gap-3 [&>div]:flex [&>div]:flex-col-reverse [&>div]:justify-end">
               <div className="rounded-2xl bg-cream p-4 text-center">
                 <dt className="mt-1 text-sm text-ink-soft">Serving Cockburn since</dt>
                 <dd className="font-display text-3xl font-bold text-blue sm:text-4xl">2003</dd>
@@ -223,7 +223,13 @@ export default function Home() {
                 <dt className="mt-1 text-sm text-ink-soft">Years of experience</dt>
                 <dd className="font-display text-3xl font-bold text-lime-deep sm:text-4xl">35</dd>
               </div>
-              <div className="rounded-2xl bg-cream p-4 text-center">
+              <div className="relative rounded-2xl bg-cream p-4 text-center">
+                <span
+                  aria-hidden
+                  className="absolute -top-4 left-1/2 grid size-9 -translate-x-1/2 place-items-center rounded-full bg-white shadow-raised ring-1 ring-line"
+                >
+                  <GoogleG className="size-5" />
+                </span>
                 <dt className="mt-1 text-sm text-ink-soft">Google rating</dt>
                 <dd className="font-display text-3xl font-bold text-amber-text sm:text-4xl">{googleRating.score}★</dd>
               </div>
