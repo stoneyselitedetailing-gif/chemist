@@ -93,10 +93,10 @@ const helpWith: { href: string; label: string; icon: LucideIcon; tint: string }[
 ];
 
 const polaroids = [
-  { src: "/images/shopfront.jpg", w: 2048, h: 1360, alt: "The pharmacy’s glass doors with Cockburn Super Clinic Pharmacy on the window", caption: "Find our glass doors", tilt: "-rotate-2" },
+  { src: "/images/shopfront.jpg", w: 2048, h: 1360, alt: "The pharmacy’s glass doors with Cockburn Super Clinic Pharmacy on the window", caption: "Our front doors", tilt: "-rotate-2" },
   { src: "/images/team-three-staff.jpg", w: 1600, h: 1200, alt: "Nick and Steph with a member of the team at the Health Advice counter", caption: "The team", tilt: "rotate-1" },
-  { src: "/images/store-floor-wide.jpg", w: 2048, h: 1360, alt: "The bright shop floor with the Health Advice and Prescriptions counters", caption: "Plenty of room to browse", tilt: "-rotate-1" },
-  { src: "/images/entrance.webp", w: 1400, h: 1050, alt: "Health aids and everyday products near the entrance", caption: "Everyday health essentials", tilt: "rotate-2" },
+  { src: "/images/store-floor-wide.jpg", w: 2048, h: 1360, alt: "The bright shop floor with the Health Advice and Prescriptions counters", caption: "Room to browse", tilt: "-rotate-1" },
+  { src: "/images/pharmacy-floor.webp", w: 1600, h: 1200, alt: "Shelves of health aids, first aid and everyday products", caption: "Health essentials", tilt: "rotate-2" },
 ];
 
 export default function Home() {
@@ -135,8 +135,9 @@ export default function Home() {
 
           <div>
             <div className="relative">
-            <div aria-hidden className="blob absolute -inset-3 -rotate-3 bg-sky/60" />
-            <div className="hero-photo blob relative overflow-hidden">
+            {/* Light-blue frame and photo share one shape, so the edges always line up. */}
+            <div className="hero-photo blob relative overflow-hidden bg-sky p-2 sm:p-3">
+            <div className="blob overflow-hidden">
               <Image
                 src="/images/pharmacists-prescriptions-counter.jpg"
                 alt="Pharmacists Steph and Nick Ng behind the dispensary counter"
@@ -146,6 +147,7 @@ export default function Home() {
                 sizes="(min-width: 1024px) 600px, 100vw"
                 className="aspect-[4/3] w-full object-cover"
               />
+            </div>
             </div>
             </div>
             {/* Sits below the photo (only touching the counter at the bottom) so both pharmacists stay visible. */}
@@ -317,7 +319,7 @@ export default function Home() {
           </div>
           <ul className="mt-12 grid grid-cols-2 gap-5 sm:gap-8 lg:grid-cols-4">
             {polaroids.map((p) => (
-              <li key={p.src} className={`rounded-lg bg-white p-3 pb-4 shadow-raised ring-1 ring-line ${p.tilt}`}>
+              <li key={p.src} className={`flex flex-col rounded-lg bg-white p-2.5 pb-3 shadow-raised ring-1 ring-line sm:p-3 sm:pb-4 ${p.tilt}`}>
                 <Image
                   src={p.src}
                   alt={p.alt}
@@ -326,7 +328,7 @@ export default function Home() {
                   sizes="(min-width: 1024px) 270px, 50vw"
                   className="aspect-square w-full rounded object-cover"
                 />
-                <p className="mt-3 text-center font-display font-bold text-ink-soft">{p.caption}</p>
+                <p className="mt-2.5 truncate text-center font-display font-bold text-ink-soft sm:mt-3">{p.caption}</p>
               </li>
             ))}
           </ul>
