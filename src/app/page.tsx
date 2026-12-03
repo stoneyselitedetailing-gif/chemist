@@ -70,7 +70,7 @@ const quickHelp: {
     href: "/services/medication-management",
     icon: Pill,
     title: "Your scripts",
-    text: "Scripts on file, SMS reminders, Webster-paks and MedsChecks, so you never run out.",
+    text: "Scripts on file, SMS reminders when a repeat is due, Webster-paks and MedsChecks.",
     cta: "Manage your medicines",
     bg: "bg-leaf",
     iconBg: "bg-lime text-white",
@@ -123,8 +123,8 @@ export default function Home() {
               your local pharmacists.
             </h1>
             <p className="mt-7 max-w-xl text-lg text-ink-soft sm:text-xl">
-              Brothers and second-generation pharmacists, looking after families at the Cockburn Super Clinic
-              with scripts, vaccinations, sleep testing and straight, friendly advice.
+              Brothers and second-generation pharmacists inside the Cockburn Super Clinic in Success. Scripts,
+              vaccinations and sleep testing, open until 8pm on weekdays, with underground parking.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <CallButton className="w-full sm:w-auto" />
@@ -160,7 +160,7 @@ export default function Home() {
       <section aria-labelledby="quick" className="pt-10 pb-20 lg:pt-20">
         <Container>
           <h2 id="quick" className="text-[2rem] font-bold sm:text-[2.6rem]">
-            How can we help today?
+            What most people come in for
           </h2>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {quickHelp.map(({ href, icon: Icon, title, text, cta, bg, iconBg }) => (
@@ -204,13 +204,13 @@ export default function Home() {
               Pharmacy runs in our family
             </h2>
             <p className="mt-6 text-lg">
-              We learned the job from our mum, a community pharmacist at Northlake Pharmacy in Myaree. She’s
-              still our mentor and role model.
+              We learned the job from our mum, our mentor and role model, who was a community pharmacist at
+              Northlake Pharmacy in Myaree.
             </p>
             <p className="mt-4 text-lg">
               Nick has looked after the Cockburn community since 2003, and between us we have 35 years of
-              pharmacy experience. We own the pharmacy, we’re behind the counter every day, and we like to
-              remember your name.
+              pharmacy experience. We own the pharmacy and work in it ourselves, and customers tell us
+              they like that we remember their names.
             </p>
             <dl className="mt-10 grid grid-cols-3 gap-3 [&>div]:flex [&>div]:flex-col-reverse">
               <div className="rounded-2xl bg-cream p-4 text-center">
@@ -237,7 +237,7 @@ export default function Home() {
       <section aria-labelledby="help-with" className="py-20 sm:py-28">
         <Container className="text-center">
           <h2 id="help-with" className="mx-auto max-w-2xl text-[2rem] font-bold sm:text-[2.75rem]">
-            We can also help with…
+            Small jobs and everyday health, sorted here
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-ink-soft">
             From a script reminder to a wheelchair for the weekend. If you’re not sure, just ask us.
@@ -306,7 +306,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <h2 id="inside" className="text-[2rem] font-bold sm:text-[2.75rem]">
-                Come and say hi
+                Easy to find, easy to park
               </h2>
               <p className="mt-3 max-w-xl text-lg text-ink-soft">
                 We’re on the ground floor of the Cockburn Health &amp; Community Facility, with underground

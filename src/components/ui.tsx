@@ -33,6 +33,21 @@ export function PageHeader({
       <BrandCross className="top-1/2 right-28 hidden size-40 -translate-y-1/2 bg-blue lg:block" />
       <BrandCross className="top-1/2 right-[9.33rem] hidden size-[3.4rem] -translate-y-1/2 bg-sky lg:block" />
       <Container className="relative py-12 sm:py-20 lg:pr-80">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [{ href: "/", label: "Home" }, ...parents, { href: "", label: title }].map((c, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: c.label,
+                ...(c.href ? { item: `https://csclinicpharmacy.com.au${c.href === "/" ? "/" : c.href + "/"}` } : {}),
+              })),
+            }),
+          }}
+        />
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-x-1.5 text-sm text-ink-soft">
             {[{ href: "/", label: "Home" }, ...parents].map((c) => (
