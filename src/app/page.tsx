@@ -93,10 +93,10 @@ const helpWith: { href: string; label: string; icon: LucideIcon; tint: string }[
 ];
 
 const polaroids = [
-  { src: "/images/shopfront.jpg", w: 2048, h: 1360, alt: "The pharmacy’s glass doors with Cockburn Super Clinic Pharmacy on the window", caption: "Our front doors", tilt: "-rotate-2" },
+  { src: "/images/shopfront.jpg", w: 2048, h: 1360, alt: "The pharmacy’s glass doors with Cockburn Super Clinic Pharmacy on the window", caption: "Front entrance", tilt: "-rotate-2" },
   { src: "/images/team-three-staff.jpg", w: 1600, h: 1200, alt: "Nick and Steph with a member of the team at the Health Advice counter", caption: "The team", tilt: "rotate-1" },
-  { src: "/images/store-floor-wide.jpg", w: 2048, h: 1360, alt: "The bright shop floor with the Health Advice and Prescriptions counters", caption: "Room to browse", tilt: "-rotate-1" },
-  { src: "/images/pharmacy-floor.webp", w: 1600, h: 1200, alt: "Shelves of health aids, first aid and everyday products", caption: "Health essentials", tilt: "rotate-2" },
+  { src: "/images/store-floor-wide.jpg", w: 2048, h: 1360, alt: "The bright shop floor with the Health Advice and Prescriptions counters", caption: "Inside the pharmacy", tilt: "-rotate-1" },
+  { src: "/images/pharmacy-floor.webp", w: 1600, h: 1200, alt: "Shelves of health aids, first aid and everyday products", caption: "Health aids", tilt: "rotate-2" },
 ];
 
 export default function Home() {
@@ -162,7 +162,7 @@ export default function Home() {
       <section aria-labelledby="quick" className="pt-10 pb-20 lg:pt-20">
         <Container>
           <h2 id="quick" className="text-[2rem] font-bold sm:text-[2.6rem]">
-            What most people come in for
+            Our main services
           </h2>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {quickHelp.map(({ href, icon: Icon, title, text, cta, bg, iconBg }) => (
@@ -239,7 +239,7 @@ export default function Home() {
       <section aria-labelledby="help-with" className="py-20 sm:py-28">
         <Container className="text-center">
           <h2 id="help-with" className="mx-auto max-w-2xl text-[2rem] font-bold sm:text-[2.75rem]">
-            Small jobs and everyday health, sorted here
+            Other services
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-ink-soft">
             From a script reminder to a wheelchair for the weekend. If you’re not sure, just ask us.
@@ -269,7 +269,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <h2 id="reviews" className="text-[2rem] font-bold sm:text-[2.75rem]">
-                Kind words from locals
+                What our customers say
               </h2>
               <p className="mt-3 text-lg text-ink-soft">
                 Rated {googleRating.score} out of 5 from {googleRating.count} Google reviews.
@@ -308,7 +308,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <h2 id="inside" className="text-[2rem] font-bold sm:text-[2.75rem]">
-                Easy to find, easy to park
+                Visit the pharmacy
               </h2>
               <p className="mt-3 max-w-xl text-lg text-ink-soft">
                 We’re on the ground floor of the Cockburn Health &amp; Community Facility, with underground
@@ -343,7 +343,7 @@ export default function Home() {
           <BrandCross className="top-1/2 right-[7.83rem] hidden size-[3.75rem] -translate-y-1/2 bg-blue lg:block" />
           <div className="relative max-w-2xl lg:pr-40">
             <h2 id="ask" className="text-[2rem] font-bold text-ink sm:text-5xl">
-              Got a question? Pop in or give us a call.
+              Have a question? Call us or visit.
             </h2>
             <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-lg font-bold text-ink">
               <li className="flex items-center gap-2">
