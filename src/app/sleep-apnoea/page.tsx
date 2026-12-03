@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Steps } from "@/components/Steps";
 import { CallButton, Container, CrossList, PageHeader, TextLink } from "@/components/ui";
 import { sleep } from "@/content/site";
 
@@ -17,6 +18,17 @@ export default function SleepPage() {
       >
         <CallButton />
       </PageHeader>
+
+      <Steps
+        id="how"
+        title="How a home sleep test works"
+        steps={[
+          { title: "Book with us", text: "Call or drop in to book a sleep apnoea test. You don’t need a GP referral." },
+          { title: "Sleep at home", text: "Take the test home and sleep in your own bed." },
+          { title: "Get your report", text: "A sleep specialist reviews your results and writes your report, in about 5 days." },
+          { title: "Talk through options", text: "If you need treatment, we can help with CPAP trials, masks and other options, and keep supporting you afterwards." },
+        ]}
+      />
 
       <section className="bg-ink text-white">
         <Container className="grid gap-8 py-12 sm:grid-cols-3 sm:py-14">

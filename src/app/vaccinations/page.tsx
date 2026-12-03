@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Steps } from "@/components/Steps";
 import { BookButton, CallButton, Container, CrossList, PageHeader, TextLink } from "@/components/ui";
 import { pharmacy, vaccinations } from "@/content/site";
 
@@ -18,6 +19,17 @@ export default function VaccinationsPage() {
         <BookButton />
         <CallButton variant="outline" />
       </PageHeader>
+
+      <Steps
+        id="how"
+        title="How it works"
+        steps={[
+          { title: "Book, or walk in", text: "Book online for a set time. Walk-ins are welcome when we can fit you in, though you may need to wait a little." },
+          { title: "Bring ID and Medicare", text: "Bring photo ID, such as a driver’s licence, and your Medicare card. No Medicare? We can use an Individual Healthcare Identifier." },
+          { title: "Have your vaccine", text: "A pharmacist gives your vaccine. A $15 administration fee applies on top of the vaccine cost." },
+          { title: "Stay for 15 minutes", text: "Stay in the pharmacy for 15 minutes so we can check you’re feeling well. We record it on the Australian Immunisation Register." },
+        ]}
+      />
 
       <Container className="grid gap-14 py-12 sm:py-16 lg:grid-cols-[1.4fr_1fr]">
         <div className="space-y-12">
